@@ -123,7 +123,7 @@ export const FooterCoffeeEmblem = memo(function FooterCoffeeEmblem() {
       onClick={() => setPulseCount((n) => n + 1)}
       title="Replay espresso droplet pulse"
       aria-label="Animated AURÉA espresso ritual emblem — click to pulse"
-      className="group relative grid h-[138px] w-[138px] shrink-0 place-items-center rounded-full border gold-border bg-white/80 p-1 shadow-[0_12px_32px_rgba(184,147,74,0.12)] transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.03] hover:border-gold hover:shadow-[0_16px_38px_rgba(184,147,74,0.2)] active:scale-[0.98]"
+      className="group relative grid h-[112px] w-[112px] shrink-0 place-items-center rounded-full border gold-border bg-white/80 p-1 shadow-[0_12px_32px_rgba(184,147,74,0.12)] transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.03] hover:border-gold hover:shadow-[0_16px_38px_rgba(184,147,74,0.2)] active:scale-[0.98] sm:h-[138px] sm:w-[138px]"
     >
       <svg
         ref={svgRef}

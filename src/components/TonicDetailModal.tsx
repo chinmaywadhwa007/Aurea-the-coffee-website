@@ -74,20 +74,26 @@ export function TonicDetailModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.99 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="relative max-h-[92dvh] w-full max-w-[920px] overflow-y-auto rounded-t-[24px] border border-b-0 gold-border-strong bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_28px_72px_rgba(0,0,0,0.28)] sm:max-h-[calc(100dvh-40px)] sm:rounded-[22px] sm:border-b sm:pb-0"
+            className="relative max-h-[92dvh] w-full max-w-[920px] overflow-y-auto overscroll-contain rounded-t-[24px] border border-b-0 gold-border-strong bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_28px_72px_rgba(0,0,0,0.28)] sm:max-h-[calc(100dvh-40px)] sm:rounded-[22px] sm:border-b sm:pb-0"
           >
-            {/* Top Utility Bar */}
-            <div className="sticky top-0 z-20 flex items-center justify-between border-b gold-border bg-white/98 px-5 py-3.5 sm:px-7">
-              <div className="flex items-center gap-3">
-                <span className="rounded-full border gold-border-strong bg-gold-pale px-3 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gold-deep">
-                  {combo.family}
-                </span>
-                {indexLabel && (
-                  <span className="text-[0.72rem] tabular-nums text-ink-muted">{indexLabel}</span>
-                )}
+            {/* Mobile Sheet Handle */}
+            <div className="sticky top-0 z-20 border-b gold-border bg-white/98">
+              <div className="flex justify-center pt-2 sm:hidden" aria-hidden="true">
+                <span className="h-1 w-10 rounded-full bg-gold/35" />
               </div>
 
-              <div className="flex items-center gap-1.5">
+              {/* Top Utility Bar */}
+              <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-7 sm:py-3.5">
+                <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                  <span className="truncate rounded-full border gold-border-strong bg-gold-pale px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-gold-deep sm:px-3 sm:text-[0.65rem] sm:tracking-[0.14em]">
+                    {combo.family}
+                  </span>
+                  {indexLabel && (
+                    <span className="shrink-0 text-[0.7rem] tabular-nums text-ink-muted sm:text-[0.72rem]">{indexLabel}</span>
+                  )}
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1.5">
                 <button
                   type="button"
                   onClick={onPrev}
@@ -115,13 +121,14 @@ export function TonicDetailModal({
                 >
                   <X className="h-4 w-4" />
                 </button>
+                </div>
               </div>
             </div>
 
             {/* Body Grid */}
             <div className="grid md:grid-cols-[0.78fr_1.22fr]">
               {/* Left Column: Glass Illustration + Exact Layer Measurements */}
-              <div className="cup-stage flex flex-col items-center justify-start gap-6 border-b gold-border p-6 sm:p-8 md:border-b-0 md:border-r">
+              <div className="cup-stage flex flex-col items-center justify-start gap-5 border-b gold-border p-5 sm:gap-6 sm:p-8 md:border-b-0 md:border-r">
                 <CupIllustration
                   layers={combo.layers}
                   cupShape="tallGlass"
@@ -195,7 +202,7 @@ export function TonicDetailModal({
               </div>
 
               {/* Right Column: Full Specs, Step-by-Step Build, Pairings, Pro Tips */}
-              <div className="flex flex-col gap-5 p-6 sm:p-8">
+              <div className="flex flex-col gap-5 p-5 pb-[calc(24px+env(safe-area-inset-bottom))] sm:p-8">
                 <div>
                   <span className="eyebrow-rule mb-2 inline-flex items-center gap-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold-deep">
                     {combo.styleTag}
@@ -297,7 +304,7 @@ export function TonicDetailModal({
                 </div>
 
                 {/* Action Row */}
-                <div className="grid grid-cols-2 gap-2.5 border-t gold-border pt-4 sm:flex sm:flex-wrap">
+                <div className="grid grid-cols-2 gap-2 border-t gold-border pt-4 sm:flex sm:flex-wrap sm:gap-2.5">
                   <button
                     type="button"
                     onClick={() => onToggleSave(combo.id)}
@@ -310,33 +317,33 @@ export function TonicDetailModal({
                     <button
                       type="button"
                       onClick={() => onTryInLab(combo)}
-                      className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-gold-pale px-4 py-2.5 text-[0.74rem] font-semibold uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:text-ink sm:col-span-1"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-gold-pale px-3.5 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:text-ink sm:px-4 sm:text-[0.74rem]"
                     >
                       <FlaskConical className="h-3.5 w-3.5" /> Try in Lab
                     </button>
                   )}
                   <button
                     type="button"
+                    disabled={isExporting}
+                    onClick={() => onDownload(combo)}
+                    className={`${onTryInLab ? '' : 'col-span-2 sm:col-span-1'} inline-flex items-center justify-center gap-1.5 rounded-full border gold-border bg-pearl px-3.5 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:bg-gold-pale hover:text-ink disabled:opacity-60 sm:px-5 sm:text-[0.74rem]`}
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    {isExporting ? 'Saving…' : 'Card PNG'}
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => onCopy(combo)}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-3.5 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep sm:px-4 sm:text-[0.74rem]"
                   >
                     <Copy className="h-3.5 w-3.5 text-gold-deep" /> Copy
                   </button>
                   <button
                     type="button"
                     onClick={() => onShare(combo)}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-3.5 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep sm:px-4 sm:text-[0.74rem]"
                   >
                     <Share2 className="h-3.5 w-3.5 text-gold-deep" /> Share
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isExporting}
-                    onClick={() => onDownload(combo)}
-                    className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full border gold-border bg-pearl px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:bg-gold-pale hover:text-ink disabled:opacity-60 sm:col-span-1"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    {isExporting ? 'Saving PNG…' : 'Card PNG'}
                   </button>
                 </div>
               </div>

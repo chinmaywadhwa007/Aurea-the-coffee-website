@@ -94,7 +94,7 @@ export const LuxurySelect = memo(function LuxurySelect({
 
     const openAbove = spaceBelow < Math.min(estHeight, 190) && spaceAbove > spaceBelow;
     const maxHeight = Math.max(140, Math.min(desiredMax, openAbove ? spaceAbove : spaceBelow));
-    const width = Math.max(rect.width, 200);
+    const width = Math.min(Math.max(rect.width, 200), viewportW - 24);
     const clampedLeft = Math.max(12, Math.min(rect.left, viewportW - width - 12));
 
     setCoords({
@@ -292,7 +292,7 @@ export const LuxurySelect = memo(function LuxurySelect({
 
                 <div
                   style={{ maxHeight: coords.maxHeight }}
-                  className="overflow-y-auto p-1.5"
+                  className="overflow-y-auto overscroll-contain p-1.5"
                 >
                   {options.map((opt, idx) => {
                     const isSelected = opt.value === value;

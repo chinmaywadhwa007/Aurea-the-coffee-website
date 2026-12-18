@@ -64,6 +64,8 @@ interface PopoverCoords {
   top?: number;
   bottom?: number;
   left: number;
+  width: number;
+  maxHeight: number;
   placement: 'bottom' | 'top';
 }
 
@@ -106,24 +108,27 @@ export const CafeAmbiencePill = memo(function CafeAmbiencePill({
     const trigger = triggerRef.current;
     if (!trigger) return;
     const rect = trigger.getBoundingClientRect();
-    const panelWidth = 316;
-    const estHeight = 365;
-    const gap = 10;
     const viewportW = window.innerWidth;
     const viewportH = window.innerHeight;
+    const panelWidth = Math.min(316, viewportW - 24);
+    const estHeight = 365;
+    const gap = 10;
 
     const spaceBelow = viewportH - rect.bottom - gap - 12;
     const spaceAbove = rect.top - gap - 12;
-    const openAbove = spaceBelow < estHeight && spaceAbove > spaceBelow;
+    const openAbove = spaceBelow < Math.min(estHeight, 260) && spaceAbove > spaceBelow;
+    const maxHeight = Math.max(220, Math.min(440, openAbove ? spaceAbove : spaceBelow));
 
-    // Right-align popover cleanly with trigger button, clamped inside viewport
-    const desiredLeft = rect.right - panelWidth;
+    // Right-align popover cleanly with trigger button, centered fallback on narrow phones
+    const desiredLeft = viewportW < 420 ? (viewportW - panelWidth) / 2 : rect.right - panelWidth;
     const left = Math.max(12, Math.min(desiredLeft, viewportW - panelWidth - 12));
 
     setCoords({
       top: openAbove ? undefined : rect.bottom + gap,
       bottom: openAbove ? viewportH - rect.top + gap : undefined,
       left,
+      width: panelWidth,
+      maxHeight,
       placement: openAbove ? 'top' : 'bottom',
     });
   }, []);
@@ -189,12 +194,12 @@ export const CafeAmbiencePill = memo(function CafeAmbiencePill({
             : 'Ambient Café Soundscape (Rain · Steam · Pour)'
         }
         onClick={() => setOpen((prev) => !prev)}
-        className={`group relative inline-flex h-9 items-center justify-center gap-2 rounded-full border transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-gold active:scale-[0.96] ${
+        className={`group relative inline-flex h-8 items-center justify-center gap-1.5 rounded-full border transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-gold active:scale-[0.96] sm:h-9 sm:gap-2 ${
           variant === 'timer'
-            ? 'px-3 text-[0.72rem] font-medium'
+            ? 'px-2.5 text-[0.7rem] font-medium sm:px-3 sm:text-[0.72rem]'
             : audio.playing
-              ? 'px-2.5 sm:px-3'
-              : 'w-9'
+              ? 'px-2 sm:px-3'
+              : 'w-8 sm:w-9'
         } ${
           audio.playing
             ? 'border-gold/65 bg-gold-pale/85 text-gold-deep shadow-[0_4px_16px_rgba(184,147,74,0.2)] hover:bg-gold-pale'
@@ -246,14 +251,17 @@ export const CafeAmbiencePill = memo(function CafeAmbiencePill({
                   top: coords.top,
                   bottom: coords.bottom,
                   left: coords.left,
-                  width: 316,
+                  width: coords.width,
                   transformOrigin: coords.placement === 'bottom' ? 'top right' : 'bottom right',
                 }}
                 className="z-[95] overflow-hidden rounded-[20px] border gold-border-strong bg-white shadow-[0_24px_60px_rgba(24,18,12,0.2)]"
               >
                 <div className="gold-divider-line h-[1.5px] w-full opacity-80" aria-hidden="true" />
 
-                <div className="flex flex-col gap-4 p-4.5">
+                <div
+                  style={{ maxHeight: coords.maxHeight }}
+                  className="flex flex-col gap-3.5 overflow-y-auto overscroll-contain p-4 sm:gap-4 sm:p-4.5"
+                >
                   {/* Top Bar: Title + Live Play/Pause */}
                   <div className="flex items-center justify-between gap-3">
                     <div>

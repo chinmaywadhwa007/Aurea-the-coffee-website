@@ -115,7 +115,7 @@ export const Footer = memo(function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, ease: EASE_OUT }}
-          className="banner-tint corner-frame soft-card-shadow mb-12 grid items-center gap-6 rounded-[24px] border gold-border-strong p-6 sm:p-8 lg:grid-cols-[auto_1fr_320px] lg:gap-8"
+          className="banner-tint corner-frame soft-card-shadow mb-10 grid items-center gap-5 rounded-[22px] border gold-border-strong p-4.5 sm:mb-12 sm:gap-6 sm:rounded-[24px] sm:p-8 lg:grid-cols-[auto_1fr_320px] lg:gap-8"
         >
           {/* Animated Coffee Medallion */}
           <div className="flex justify-center lg:justify-start">
@@ -220,17 +220,17 @@ export const Footer = memo(function Footer() {
               <span className="mb-2 block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">
                 Pocket Golden Ratios
               </span>
-              <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="grid grid-cols-3 gap-1.5 text-center sm:gap-2">
                 {[
                   ['1 : 16', 'Filter · 93°C'],
                   ['1 : 2', 'Espresso · 27s'],
                   ['3 : 1', 'Tonic · 4°C'],
                 ].map(([ratio, sub]) => (
-                  <div key={ratio} className="rounded-[9px] border gold-border bg-white px-2 py-2">
-                    <span className="block font-serif text-[1.05rem] font-semibold leading-none tabular-nums text-ink">
+                  <div key={ratio} className="rounded-[9px] border gold-border bg-white px-1.5 py-2 sm:px-2">
+                    <span className="block font-serif text-[0.98rem] font-semibold leading-none tabular-nums text-ink sm:text-[1.05rem]">
                       {ratio}
                     </span>
-                    <span className="mt-1 block text-[0.6rem] text-ink-muted">{sub}</span>
+                    <span className="mt-1 block text-[0.57rem] text-ink-muted sm:text-[0.6rem]">{sub}</span>
                   </div>
                 ))}
               </div>

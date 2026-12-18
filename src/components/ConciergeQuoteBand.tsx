@@ -135,7 +135,7 @@ export const ConciergeQuoteBand = memo(function ConciergeQuoteBand() {
 
         <blockquote
           aria-label={QUOTE_TEXT}
-          className="font-serif text-[clamp(2rem,4vw,3.1rem)] font-normal italic leading-[1.2] text-[#FAF7F0]"
+          className="font-serif text-[clamp(1.65rem,6vw,3.1rem)] font-normal italic leading-[1.2] text-[#FAF7F0]"
         >
           {QUOTE_WORDS.map((word, index) => {
             const isGoldAccent = GOLD_ACCENT_WORDS.has(word);

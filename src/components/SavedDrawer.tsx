@@ -122,7 +122,7 @@ export const SavedDrawer = memo(function SavedDrawer({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setTab(t.id)}
-                    className={`relative rounded-full px-1 py-2 text-[0.68rem] font-semibold transition-colors ${
+                    className={`relative rounded-full px-1 py-2 text-[0.62rem] font-semibold transition-colors sm:text-[0.68rem] ${
                       active ? 'text-white' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -141,7 +141,7 @@ export const SavedDrawer = memo(function SavedDrawer({
               })}
             </div>
 
-            <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-5">
+            <div className="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-4 sm:p-5">
               <AnimatePresence mode="wait">
                 {tab === 'drinks' && (
                   <motion.div

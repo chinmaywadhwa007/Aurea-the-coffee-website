@@ -33,7 +33,7 @@ export const PageHeader = memo(function PageHeader({ sectionNum, title, accent, 
             <span className="mb-2 block font-serif text-[1rem] tracking-[0.14em] text-gold-deep">
               {sectionNum}
             </span>
-            <h1 className="font-serif text-[clamp(2.5rem,4.6vw,3.85rem)] font-normal leading-[1.06] tracking-[-0.02em] text-ink">
+            <h1 className="font-serif text-[clamp(2rem,7.2vw,3.85rem)] font-normal leading-[1.06] tracking-[-0.02em] text-ink">
               {title} <em className="italic text-gold-deep">{accent}</em>
             </h1>
           </div>

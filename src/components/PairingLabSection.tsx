@@ -97,7 +97,7 @@ export const PairingLabSection = memo(function PairingLabSection({
   };
 
   const chipClass = (active: boolean) =>
-    `rounded-[8px] border px-3.5 py-2 text-[0.8rem] transition-[transform,border-color,background-color,color,box-shadow] duration-200 active:scale-[0.97] ${
+    `shrink-0 whitespace-nowrap rounded-[8px] border px-3 py-1.5 text-[0.76rem] transition-[transform,border-color,background-color,color,box-shadow] duration-200 active:scale-[0.97] sm:px-3.5 sm:py-2 sm:text-[0.8rem] ${
       active
         ? 'border-gold bg-ink text-alabaster shadow-[0_4px_14px_rgba(30,27,24,0.16)]'
         : 'gold-border bg-pearl text-ink-secondary hover:-translate-y-0.5 hover:border-gold hover:text-ink'
@@ -172,7 +172,7 @@ export const PairingLabSection = memo(function PairingLabSection({
               className="h-full min-h-[260px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           </div>
-          <div className="banner-tint flex flex-col justify-center gap-3 p-8 sm:p-10">
+          <div className="banner-tint flex flex-col justify-center gap-2.5 p-5 sm:gap-3 sm:p-10">
             <span className="eyebrow-rule inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold-deep">
               Balance · Contrast · Echo
             </span>
@@ -197,19 +197,19 @@ export const PairingLabSection = memo(function PairingLabSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, ease: EASE_OUT }}
-          className="scroll-mt-36 mb-14 grid gap-7 rounded-[22px] border gold-border-strong bg-white p-5 shadow-[0_10px_32px_rgba(30,27,24,0.055)] sm:p-8 lg:grid-cols-[1.18fr_0.82fr]"
+          className="scroll-mt-32 mb-12 grid gap-5 rounded-[20px] border gold-border-strong bg-white p-4 shadow-[0_10px_32px_rgba(30,27,24,0.055)] sm:scroll-mt-36 sm:mb-14 sm:gap-7 sm:rounded-[22px] sm:p-8 lg:grid-cols-[1.18fr_0.82fr]"
         >
-          <div className="flex flex-col gap-5">
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
             <div>
-              <div className="mb-2.5 flex items-baseline justify-between gap-2">
-                <span className="text-[0.71rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              <div className="mb-2 flex items-baseline justify-between gap-2 sm:mb-2.5">
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold-deep sm:text-[0.71rem] sm:tracking-[0.18em]">
                   1. Coffee Base
                 </span>
-                <span className="text-[0.78rem] tabular-nums text-ink-muted">
+                <span className="text-[0.74rem] tabular-nums text-ink-muted sm:text-[0.78rem]">
                   {result.base.ml} ml base
                 </span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="mobile-pill-rail gap-2">
                 {LAB_BASES.map((b) => {
                   const active = lab.base === b.id;
                   return (
@@ -228,13 +228,13 @@ export const PairingLabSection = memo(function PairingLabSection({
             </div>
 
             <div>
-              <div className="mb-2.5 flex items-baseline justify-between gap-2">
-                <span className="text-[0.71rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              <div className="mb-2 flex items-baseline justify-between gap-2 sm:mb-2.5">
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold-deep sm:text-[0.71rem] sm:tracking-[0.18em]">
                   2. Bean Species
                 </span>
-                <span className="text-[0.78rem] text-ink-muted">{result.bean.notes}</span>
+                <span className="truncate text-[0.74rem] text-ink-muted sm:text-[0.78rem]">{result.bean.notes}</span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="mobile-pill-rail gap-2">
                 {LAB_BEANS.map((b) => {
                   const active = lab.bean === b.id;
                   return (
@@ -253,15 +253,15 @@ export const PairingLabSection = memo(function PairingLabSection({
             </div>
 
             <div>
-              <div className="mb-2.5 flex items-baseline justify-between gap-2">
-                <span className="text-[0.71rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              <div className="mb-2 flex items-baseline justify-between gap-2 sm:mb-2.5">
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold-deep sm:text-[0.71rem] sm:tracking-[0.18em]">
                   3. Milk / Liquid / Dessert
                 </span>
-                <span className="text-[0.78rem] tabular-nums text-ink-muted">
+                <span className="shrink-0 text-[0.74rem] tabular-nums text-ink-muted sm:text-[0.78rem]">
                   {result.liquid.ml ? `${result.liquid.ml} ml` : 'Unadulterated'}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="mobile-pill-rail gap-2">
                 {LAB_LIQUIDS.map((l) => {
                   const active = lab.liquid === l.id;
                   return (
@@ -280,13 +280,13 @@ export const PairingLabSection = memo(function PairingLabSection({
             </div>
 
             <div>
-              <div className="mb-2.5 flex items-baseline justify-between gap-2">
-                <span className="text-[0.71rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              <div className="mb-2 flex items-baseline justify-between gap-2 sm:mb-2.5">
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold-deep sm:text-[0.71rem] sm:tracking-[0.18em]">
                   4. Spice or Flavor Infusion
                 </span>
-                <span className="text-[0.78rem] text-ink-muted">{result.infusion.note}</span>
+                <span className="truncate text-[0.74rem] text-ink-muted sm:text-[0.78rem]">{result.infusion.note}</span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="mobile-pill-rail gap-2">
                 {LAB_INFUSIONS.map((f) => {
                   const active = lab.infusion === f.id;
                   return (
@@ -305,10 +305,10 @@ export const PairingLabSection = memo(function PairingLabSection({
             </div>
 
             <div>
-              <span className="mb-2.5 block text-[0.71rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              <span className="mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold-deep sm:mb-2.5 sm:text-[0.71rem] sm:tracking-[0.18em]">
                 5. Serve Style
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="mobile-pill-rail gap-2">
                 {LAB_SERVES.map((s) => {
                   const active = lab.serve === s.id;
                   return (
@@ -330,7 +330,7 @@ export const PairingLabSection = memo(function PairingLabSection({
           {/* Live Cup Preview */}
           <aside
             aria-live="polite"
-            className="cup-stage flex flex-col gap-4 rounded-[16px] border gold-border p-6"
+            className="cup-stage flex flex-col gap-3.5 rounded-[16px] border gold-border p-4 sm:gap-4 sm:p-6"
           >
             <div className="flex items-center justify-between gap-2">
               <motion.span
@@ -355,7 +355,7 @@ export const PairingLabSection = memo(function PairingLabSection({
               </span>
             </div>
 
-            <div className="grid h-[196px] place-items-center">
+            <div className="grid h-[168px] place-items-center sm:h-[196px]">
               <motion.div
                 key={result.cupShape}
                 initial={{ opacity: 0.65, scale: 0.93, y: 8 }}

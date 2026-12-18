@@ -186,18 +186,18 @@ export function JournalPage() {
       <section className="py-10 sm:py-14">
         <div className="mx-auto w-[min(100%-32px,1240px)] space-y-8 sm:w-[min(100%-48px,1240px)]">
           {/* Stats Strip */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-5">
+          <div className="grid grid-cols-3 gap-2 sm:gap-5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="perf-card rounded-[18px] border gold-border bg-white p-4 text-center sm:p-6"
+              className="perf-card rounded-[16px] border gold-border bg-white p-3 text-center sm:rounded-[18px] sm:p-6"
             >
               <AnimatedNumber
                 value={entries.length}
-                className="block truncate font-serif text-[1.4rem] font-medium tabular-nums text-ink sm:text-[2.1rem]"
+                className="block truncate font-serif text-[1.25rem] font-medium tabular-nums text-ink sm:text-[2.1rem]"
               />
-              <span className="mt-1 block text-[0.62rem] uppercase tracking-[0.14em] text-gold-deep sm:text-[0.7rem]">
+              <span className="mt-1 block text-[0.58rem] uppercase tracking-[0.12em] text-gold-deep sm:text-[0.7rem] sm:tracking-[0.14em]">
                 Total Brews
               </span>
             </motion.div>
@@ -210,12 +210,12 @@ export function JournalPage() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.38, delay: (idx + 1) * 0.055, ease: [0.22, 1, 0.36, 1] }}
-                className="perf-card rounded-[18px] border gold-border bg-white p-4 text-center sm:p-6"
+                className="perf-card rounded-[16px] border gold-border bg-white p-3 text-center sm:rounded-[18px] sm:p-6"
               >
-                <span className="block truncate font-serif text-[1.4rem] font-medium text-ink sm:text-[2.1rem]">
+                <span className="block truncate font-serif text-[1.25rem] font-medium text-ink sm:text-[2.1rem]">
                   {stat.value}
                 </span>
-                <span className="mt-1 block text-[0.62rem] uppercase tracking-[0.14em] text-gold-deep sm:text-[0.7rem]">
+                <span className="mt-1 block text-[0.58rem] uppercase tracking-[0.12em] text-gold-deep sm:text-[0.7rem] sm:tracking-[0.14em]">
                   {stat.label}
                 </span>
               </motion.div>
@@ -285,7 +285,7 @@ export function JournalPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <label className="block">
                   <span className="mb-1 block text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-gold-deep">
                     Coffee (g)
@@ -310,7 +310,7 @@ export function JournalPage() {
                     className="w-full rounded-[10px] border gold-border bg-pearl px-3 py-2 text-[0.84rem] tabular-nums text-ink"
                   />
                 </label>
-                <label className="block">
+                <label className="col-span-2 block sm:col-span-1">
                   <span className="mb-1 block text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-gold-deep">
                     Grind
                   </span>

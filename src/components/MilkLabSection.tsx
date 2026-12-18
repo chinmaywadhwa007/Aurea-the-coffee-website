@@ -224,22 +224,26 @@ export const MilkLabSection = memo(function MilkLabSection({ onTryMilkInLab }: M
             const valB = milkB.metrics[metric];
             return (
               <div key={metric} className="grid gap-1.5">
-                <div className="flex justify-between gap-2 text-[0.76rem]">
-                  <span
-                    className={`tabular-nums transition-opacity duration-200 ${
-                      valA >= valB ? 'font-semibold text-gold-deep' : 'font-medium text-ink-muted'
-                    }`}
-                  >
-                    {milkA.name} · <AnimatedNumber value={valA} />
+                <div className="flex flex-col gap-0.5 text-[0.74rem] sm:flex-row sm:items-baseline sm:justify-between sm:gap-2 sm:text-[0.76rem]">
+                  <span className="text-center text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-ink-muted sm:order-2 sm:text-[0.74rem]">
+                    {metric}
                   </span>
-                  <span className="uppercase tracking-[0.12em] text-ink-muted">{metric}</span>
-                  <span
-                    className={`tabular-nums transition-opacity duration-200 ${
-                      valB >= valA ? 'font-semibold text-ink' : 'font-medium text-ink-muted'
-                    }`}
-                  >
-                    <AnimatedNumber value={valB} /> · {milkB.name}
-                  </span>
+                  <div className="flex items-baseline justify-between gap-2 sm:contents">
+                    <span
+                      className={`truncate tabular-nums transition-opacity duration-200 sm:order-1 ${
+                        valA >= valB ? 'font-semibold text-gold-deep' : 'font-medium text-ink-muted'
+                      }`}
+                    >
+                      {milkA.name} · <AnimatedNumber value={valA} />
+                    </span>
+                    <span
+                      className={`truncate text-right tabular-nums transition-opacity duration-200 sm:order-3 ${
+                        valB >= valA ? 'font-semibold text-ink' : 'font-medium text-ink-muted'
+                      }`}
+                    >
+                      <AnimatedNumber value={valB} /> · {milkB.name}
+                    </span>
+                  </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex h-2 overflow-hidden rounded-full bg-champagne">
@@ -265,18 +269,18 @@ export const MilkLabSection = memo(function MilkLabSection({ onTryMilkInLab }: M
         </div>
 
         {onTryMilkInLab && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5 border-t gold-border pt-4">
+          <div className="mt-6 grid grid-cols-1 gap-2 border-t gold-border pt-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-2.5">
             <button
               type="button"
               onClick={() => onTryMilkInLab(mapMilkToLabState(milkA.id), milkA.name)}
-              className="inline-flex items-center gap-1.5 rounded-full border gold-border-strong bg-gold-pale px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-gold-deep transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-ink active:scale-[0.97]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-gold-pale px-4 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-gold-deep transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-ink active:scale-[0.97] sm:py-2"
             >
               <FlaskConical className="h-3.5 w-3.5" /> Try {milkA.name} in Lab
             </button>
             <button
               type="button"
               onClick={() => onTryMilkInLab(mapMilkToLabState(milkB.id), milkB.name)}
-              className="inline-flex items-center gap-1.5 rounded-full border gold-border-strong bg-pearl px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-ink transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-gold-deep active:scale-[0.97]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-pearl px-4 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-ink transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-gold-deep active:scale-[0.97] sm:py-2"
             >
               <FlaskConical className="h-3.5 w-3.5 text-gold-deep" /> Try {milkB.name} in Lab
             </button>

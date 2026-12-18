@@ -380,13 +380,17 @@ export const WorldSignaturesSection = memo(function WorldSignaturesSection({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.99 }}
               transition={{ duration: 0.24, ease: EASE_OUT }}
-              className="relative max-h-[92dvh] w-full max-w-[900px] overflow-y-auto rounded-t-[24px] border border-b-0 gold-border-strong bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_28px_72px_rgba(0,0,0,0.28)] sm:max-h-[calc(100dvh-40px)] sm:rounded-[22px] sm:border-b sm:pb-0"
+              className="relative max-h-[92dvh] w-full max-w-[900px] overflow-y-auto overscroll-contain rounded-t-[24px] border border-b-0 gold-border-strong bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_28px_72px_rgba(0,0,0,0.28)] sm:max-h-[calc(100dvh-40px)] sm:rounded-[22px] sm:border-b sm:pb-0"
             >
-              <div className="sticky top-0 z-20 flex items-center justify-between border-b gold-border bg-white/98 px-5 py-3.5 sm:px-7">
-                <span className="rounded-full border gold-border-strong bg-gold-pale px-3 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gold-deep">
-                  {selected.country} · {selected.serve}
-                </span>
-                <div className="flex items-center gap-1.5">
+              <div className="sticky top-0 z-20 border-b gold-border bg-white/98">
+                <div className="flex justify-center pt-2 sm:hidden" aria-hidden="true">
+                  <span className="h-1 w-10 rounded-full bg-gold/35" />
+                </div>
+                <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-7 sm:py-3.5">
+                  <span className="min-w-0 truncate rounded-full border gold-border-strong bg-gold-pale px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-gold-deep sm:px-3 sm:text-[0.65rem] sm:tracking-[0.14em]">
+                    {selected.country} · {selected.serve}
+                  </span>
+                  <div className="flex shrink-0 items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => step(-1)}
@@ -411,11 +415,12 @@ export const WorldSignaturesSection = memo(function WorldSignaturesSection({
                   >
                     <X className="h-4 w-4" />
                   </button>
+                  </div>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-[0.76fr_1.24fr]">
-                <div className="cup-stage flex flex-col items-center gap-5 border-b gold-border p-6 sm:p-8 md:border-b-0 md:border-r">
+                <div className="cup-stage flex flex-col items-center gap-5 border-b gold-border p-5 sm:p-8 md:border-b-0 md:border-r">
                   <CupIllustration
                     layers={selected.layers}
                     cupShape={selected.cupShape}
@@ -459,7 +464,7 @@ export const WorldSignaturesSection = memo(function WorldSignaturesSection({
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-5 p-6 sm:p-8">
+                <div className="flex flex-col gap-5 p-5 pb-[calc(24px+env(safe-area-inset-bottom))] sm:p-8">
                   <div>
                     <span className="font-serif text-[1rem] italic text-gold-deep">
                       {selected.localName}
@@ -523,12 +528,12 @@ export const WorldSignaturesSection = memo(function WorldSignaturesSection({
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap gap-2.5 border-t gold-border pt-4">
+                  <div className="grid grid-cols-2 gap-2 border-t gold-border pt-4 sm:flex sm:flex-wrap sm:gap-2.5">
                     {onToggleSaveSignature && (
                       <button
                         type="button"
                         onClick={() => onToggleSaveSignature(selected.id)}
-                        className="gold-gradient gold-shadow inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-white"
+                        className="gold-gradient gold-shadow col-span-2 inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-white sm:col-span-1"
                       >
                         <Bookmark className="h-3.5 w-3.5" fill={selectedSaved ? 'currentColor' : 'none'} />
                         {selectedSaved ? 'Saved Heritage' : 'Save Heritage'}
@@ -538,7 +543,7 @@ export const WorldSignaturesSection = memo(function WorldSignaturesSection({
                       <button
                         type="button"
                         onClick={() => handleTrySignatureInLab(selected)}
-                        className="inline-flex items-center gap-2 rounded-full border gold-border-strong bg-gold-pale px-4 py-2.5 text-[0.74rem] font-semibold uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:text-ink"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-gold-pale px-3.5 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:text-ink sm:px-4 sm:text-[0.74rem]"
                       >
                         <FlaskConical className="h-3.5 w-3.5" /> Try in Lab
                       </button>
@@ -546,7 +551,7 @@ export const WorldSignaturesSection = memo(function WorldSignaturesSection({
                     <button
                       type="button"
                       onClick={() => handleCopy(selected)}
-                      className="inline-flex items-center gap-2 rounded-full border gold-border-strong bg-white px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-3.5 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep sm:px-4 sm:text-[0.74rem]"
                     >
                       <Copy className="h-3.5 w-3.5 text-gold-deep" /> Copy
                     </button>
@@ -554,7 +559,7 @@ export const WorldSignaturesSection = memo(function WorldSignaturesSection({
                       type="button"
                       disabled={exportingId === selected.id}
                       onClick={() => handleDownload(selected)}
-                      className="inline-flex items-center gap-2 rounded-full border gold-border bg-pearl px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:bg-gold-pale hover:text-ink disabled:opacity-60"
+                      className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full border gold-border bg-pearl px-4 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:bg-gold-pale hover:text-ink disabled:opacity-60 sm:col-span-1 sm:text-[0.74rem]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       {exportingId === selected.id ? 'Saving PNG…' : 'Card PNG'}

@@ -192,7 +192,7 @@ export function BrewTimer({ defaultMethodId = 'v60', compact = false }: BrewTime
   const dashOffset = circumference * (1 - progress);
 
   return (
-    <div className={`soft-card-shadow rounded-[22px] border gold-border-strong bg-white ${compact ? 'p-6' : 'p-6 sm:p-8'}`}>
+    <div className={`soft-card-shadow rounded-[22px] border gold-border-strong bg-white ${compact ? 'p-4.5 sm:p-6' : 'p-4.5 sm:p-8'}`}>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="eyebrow-rule mb-1 inline-flex items-center gap-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold-deep">
@@ -324,29 +324,29 @@ export function BrewTimer({ defaultMethodId = 'v60', compact = false }: BrewTime
         </div>
 
         {/* Live Guidance & Controls */}
-        <div className="flex flex-col gap-5">
-          <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-[12px] border gold-border bg-pearl p-3 text-center">
-              <span className="block font-serif text-[1.45rem] font-semibold leading-none tabular-nums text-ink">
+        <div className="flex flex-col gap-4 sm:gap-5">
+          <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+            <div className="rounded-[12px] border gold-border bg-pearl p-2.5 text-center sm:p-3">
+              <span className="block font-serif text-[1.22rem] font-semibold leading-none tabular-nums text-ink sm:text-[1.45rem]">
                 {coffeeGrams} g
               </span>
-              <span className="mt-1 block text-[0.62rem] uppercase tracking-[0.14em] text-gold-deep">
+              <span className="mt-1 block text-[0.58rem] uppercase tracking-[0.12em] text-gold-deep sm:text-[0.62rem] sm:tracking-[0.14em]">
                 Coffee
               </span>
             </div>
-            <div className="rounded-[12px] border gold-border bg-pearl p-3 text-center">
-              <span className="block font-serif text-[1.45rem] font-semibold leading-none tabular-nums text-ink">
+            <div className="rounded-[12px] border gold-border bg-pearl p-2.5 text-center sm:p-3">
+              <span className="block font-serif text-[1.22rem] font-semibold leading-none tabular-nums text-ink sm:text-[1.45rem]">
                 {targetStageWater} ml
               </span>
-              <span className="mt-1 block text-[0.62rem] uppercase tracking-[0.14em] text-gold-deep">
+              <span className="mt-1 block text-[0.58rem] uppercase tracking-[0.12em] text-gold-deep sm:text-[0.62rem] sm:tracking-[0.14em]">
                 Pour Target
               </span>
             </div>
-            <div className="rounded-[12px] border gold-border bg-pearl p-3 text-center">
-              <span className="block font-serif text-[1.45rem] font-semibold leading-none tabular-nums text-ink">
+            <div className="rounded-[12px] border gold-border bg-pearl p-2.5 text-center sm:p-3">
+              <span className="block font-serif text-[1.22rem] font-semibold leading-none tabular-nums text-ink sm:text-[1.45rem]">
                 {preset.temp}
               </span>
-              <span className="mt-1 block text-[0.62rem] uppercase tracking-[0.14em] text-gold-deep">
+              <span className="mt-1 block text-[0.58rem] uppercase tracking-[0.12em] text-gold-deep sm:text-[0.62rem] sm:tracking-[0.14em]">
                 Water Temp
               </span>
             </div>

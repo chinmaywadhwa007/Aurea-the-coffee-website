@@ -574,25 +574,25 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
   return (
     <div
       id="pour-studio"
-      className="soft-card-shadow corner-frame scroll-mt-36 rounded-[24px] border gold-border-strong bg-white p-5 sm:p-8"
+      className="soft-card-shadow corner-frame scroll-mt-32 rounded-[22px] border gold-border-strong bg-white p-4 sm:scroll-mt-36 sm:rounded-[24px] sm:p-8"
     >
       {/* Header Row */}
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b gold-border pb-5">
+      <div className="mb-4 flex flex-col gap-3 border-b gold-border pb-4 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4 sm:pb-5">
         <div>
-          <span className="eyebrow-rule mb-1.5 inline-flex items-center gap-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold-deep">
+          <span className="eyebrow-rule mb-1 inline-flex items-center gap-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold-deep sm:mb-1.5 sm:text-[0.68rem]">
             Interactive Barista Studio
           </span>
           <ScrollTextReveal
             as="h3"
             text="Hold-to-Pour"
             accent="Extraction Lab"
-            className="font-serif text-[clamp(1.9rem,3.2vw,2.55rem)] font-medium leading-[1.08] text-ink"
+            className="font-serif text-[clamp(1.65rem,5.5vw,2.55rem)] font-medium leading-[1.08] text-ink"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
           {/* Mode Switcher */}
-          <div className="inline-flex rounded-full border gold-border bg-pearl p-1" role="tablist" aria-label="Brew studio mode">
+          <div className="inline-flex flex-1 rounded-full border gold-border bg-pearl p-1 sm:flex-initial" role="tablist" aria-label="Brew studio mode">
             {(['espresso', 'v60'] as const).map((m) => {
               const active = mode === m;
               return (
@@ -602,7 +602,7 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSwitchMode(m)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.72rem] font-semibold transition-colors ${
+                  className={`relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[0.7rem] font-semibold transition-colors sm:flex-initial sm:px-3.5 sm:text-[0.72rem] ${
                     active ? 'text-white' : 'text-ink-muted hover:text-ink'
                   }`}
                 >
@@ -654,32 +654,32 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
       </div>
 
       {/* Main Two-Column Studio */}
-      <div className="grid items-center gap-7 lg:grid-cols-[1.04fr_0.96fr]">
+      <div className="grid items-center gap-4 sm:gap-6 lg:grid-cols-[1.04fr_0.96fr] lg:gap-7">
         {/* Left: Interactive Sculpted SVG Apparatus Stage */}
-        <div className="cup-stage relative flex flex-col items-center justify-between overflow-hidden rounded-[20px] border gold-border p-5 sm:p-6">
+        <div className="cup-stage relative flex flex-col items-center justify-between overflow-hidden rounded-[18px] border gold-border p-3.5 sm:rounded-[20px] sm:p-6">
           {/* Top live phase pill */}
-          <div className="mb-2 flex w-full items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border gold-border bg-white/95 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-gold-deep">
+          <div className="mb-1 flex w-full flex-wrap items-center justify-between gap-1.5 sm:mb-2">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border gold-border bg-white/95 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-gold-deep sm:px-3 sm:text-[0.66rem] sm:tracking-[0.12em]">
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                   holding ? 'animate-pulse bg-gold' : 'bg-gold/50'
                 }`}
               />
-              {phaseLabel}
+              <span className="truncate">{phaseLabel}</span>
             </span>
             {mode === 'v60' && bloomBonus && (
               <motion.span
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="inline-flex items-center gap-1 rounded-full border border-gold bg-gold-pale px-2.5 py-0.5 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-gold-deep"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold bg-gold-pale px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-gold-deep"
               >
                 <Sparkles className="h-3 w-3" /> Bloom +6%
               </motion.span>
             )}
           </div>
 
-          {/* Animated SVG Apparatus */}
-          <div className="relative my-1 w-full max-w-[340px]">
+          {/* Animated SVG Apparatus (compact on mobile so Hold button stays visible on-screen!) */}
+          <div className="relative my-0.5 w-full max-w-[232px] sm:my-1 sm:max-w-[300px] lg:max-w-[340px]">
             {mode === 'espresso' ? (
               <svg viewBox="0 0 360 300" className="h-auto w-full select-none" role="img" aria-label="Interactive 9-bar espresso machine pull simulator">
                 <defs>
@@ -912,37 +912,37 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
           </div>
 
           {/* Live Digital Barista Scale Strip */}
-          <div className="mt-2 grid w-full grid-cols-3 gap-2">
-            <div className="rounded-[10px] border gold-border bg-white/90 px-2.5 py-2 text-center">
+          <div className="mt-1.5 grid w-full grid-cols-3 gap-1.5 sm:mt-2 sm:gap-2">
+            <div className="rounded-[10px] border gold-border bg-white/90 px-1.5 py-1.5 text-center sm:px-2.5 sm:py-2">
               <span
                 ref={gramsReadoutRef}
-                className="block font-serif text-[1.25rem] font-semibold leading-tight tabular-nums text-ink"
+                className="block font-serif text-[1.1rem] font-semibold leading-tight tabular-nums text-ink sm:text-[1.25rem]"
               >
                 0.0 g
               </span>
-              <span className="text-[0.6rem] uppercase tracking-[0.14em] text-gold-deep">
+              <span className="text-[0.56rem] uppercase tracking-[0.1em] text-gold-deep sm:text-[0.6rem] sm:tracking-[0.14em]">
                 Target {cfg.target} g
               </span>
             </div>
-            <div className="rounded-[10px] border gold-border bg-white/90 px-2.5 py-2 text-center">
+            <div className="rounded-[10px] border gold-border bg-white/90 px-1.5 py-1.5 text-center sm:px-2.5 sm:py-2">
               <span
                 ref={timeReadoutRef}
-                className="block font-serif text-[1.25rem] font-semibold leading-tight tabular-nums text-ink"
+                className="block font-serif text-[1.1rem] font-semibold leading-tight tabular-nums text-ink sm:text-[1.25rem]"
               >
                 0.0 s
               </span>
-              <span className="text-[0.6rem] uppercase tracking-[0.14em] text-gold-deep">
+              <span className="text-[0.56rem] uppercase tracking-[0.1em] text-gold-deep sm:text-[0.6rem] sm:tracking-[0.14em]">
                 Brew Clock
               </span>
             </div>
-            <div className="rounded-[10px] border gold-border bg-white/90 px-2.5 py-2 text-center">
+            <div className="rounded-[10px] border gold-border bg-white/90 px-1.5 py-1.5 text-center sm:px-2.5 sm:py-2">
               <span
                 ref={metricReadoutRef}
-                className="block font-serif text-[1.25rem] font-semibold leading-tight tabular-nums text-ink"
+                className="block font-serif text-[1.1rem] font-semibold leading-tight tabular-nums text-ink sm:text-[1.25rem]"
               >
                 {mode === 'espresso' ? '0.0 bar' : '1 : 0.0'}
               </span>
-              <span className="text-[0.6rem] uppercase tracking-[0.14em] text-gold-deep">
+              <span className="text-[0.56rem] uppercase tracking-[0.1em] text-gold-deep sm:text-[0.6rem] sm:tracking-[0.14em]">
                 {mode === 'espresso' ? 'Pressure' : `Ideal ${cfg.idealRatio}`}
               </span>
             </div>
@@ -950,18 +950,19 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
         </div>
 
         {/* Right: Tactile Controls, Sweet-Spot Ruler & Barista Scorecard */}
-        <div className="flex flex-col gap-5">
-          <div>
-            <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">
+        <div className="flex flex-col gap-3.5 sm:gap-5">
+          {/* Instructions move below controls on mobile so Ruler + Hold button sit directly under the apparatus */}
+          <div className="order-3 lg:order-1">
+            <span className="text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-gold-deep sm:text-[0.68rem]">
               {cfg.label} · {cfg.dose} g Dose → {cfg.target} g Target
             </span>
-            <p className="mt-1.5 text-[0.88rem] leading-[1.64] text-ink-secondary">
+            <p className="mt-1 text-[0.82rem] leading-[1.6] text-ink-secondary sm:mt-1.5 sm:text-[0.88rem] sm:leading-[1.64]">
               {cfg.instruction}
             </p>
           </div>
 
           {/* Live Sweet-Spot Extraction Ruler */}
-          <div className="rounded-[16px] border gold-border bg-pearl p-4">
+          <div className="order-1 rounded-[14px] border gold-border bg-pearl p-3.5 sm:rounded-[16px] sm:p-4 lg:order-2">
             <div className="mb-2 flex items-center justify-between text-[0.68rem] font-semibold uppercase tracking-[0.12em]">
               <span className="text-ink-muted">0 g</span>
               <span className="text-gold-deep">
@@ -1015,6 +1016,7 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
           </div>
 
           {/* Hold-to-Pour Interactive Action Area OR Barista Scorecard */}
+          <div className="order-2 lg:order-3">
           <AnimatePresence mode="wait">
             {!result ? (
               <motion.div
@@ -1023,17 +1025,31 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.22, ease: EASE_OUT }}
-                className="flex flex-col gap-3"
+                className="flex flex-col gap-2.5 sm:gap-3"
               >
                 <button
                   type="button"
+                  onContextMenu={(e) => e.preventDefault()}
                   onPointerDown={(e) => {
                     e.preventDefault();
+                    try {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                    } catch {
+                      // Ignore capture errors on synthetic pointers
+                    }
                     beginHold();
                   }}
-                  onPointerUp={endHold}
+                  onPointerUp={(e) => {
+                    try {
+                      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                        e.currentTarget.releasePointerCapture(e.pointerId);
+                      }
+                    } catch {
+                      // Ignore
+                    }
+                    endHold();
+                  }}
                   onPointerCancel={endHold}
-                  onPointerLeave={endHold}
                   onKeyDown={(e) => {
                     if (e.code === 'Space' && !e.repeat) {
                       e.preventDefault();
@@ -1046,13 +1062,13 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
                       endHold();
                     }
                   }}
-                  className={`gold-gradient gold-shadow relative flex w-full touch-none select-none items-center justify-center gap-2.5 rounded-full px-6 py-4 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-white transition-transform duration-150 ${
+                  className={`touch-hold-btn gold-gradient gold-shadow relative flex w-full items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-[0.78rem] font-semibold uppercase tracking-[0.09em] text-white transition-transform duration-150 sm:px-6 sm:py-4 sm:text-[0.82rem] sm:tracking-[0.1em] ${
                     holding
                       ? 'scale-[0.975] ring-4 ring-gold/25'
                       : 'hover:-translate-y-0.5'
                   }`}
                 >
-                  <Coffee className="h-4 w-4" />
+                  <Coffee className="h-4 w-4 shrink-0" />
                   {holding ? cfg.holdingLabel : cfg.holdPrompt}
                 </button>
 
@@ -1062,17 +1078,20 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
                     animate={{ opacity: 1, y: 0 }}
                     type="button"
                     onClick={() => finishEvaluation('v60')}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border gold-border-strong bg-gold-pale px-5 py-3 text-[0.76rem] font-semibold uppercase tracking-[0.09em] text-gold-deep transition-colors hover:border-gold hover:text-ink"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border gold-border-strong bg-gold-pale px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.09em] text-gold-deep transition-colors hover:border-gold hover:text-ink"
                   >
                     <Award className="h-4 w-4" /> Taste &amp; Score My Pour
                   </motion.button>
                 )}
 
-                <p className="text-center text-[0.74rem] text-ink-muted">
+                <p className="hidden text-center text-[0.74rem] text-ink-muted sm:block">
                   Press &amp; hold with mouse, touch, or focus button and hold{' '}
                   <kbd className="rounded border gold-border bg-pearl px-1.5 py-0.5 text-[0.68rem] font-medium text-gold-deep">
                     Space
                   </kbd>
+                </p>
+                <p className="text-center text-[0.72rem] text-ink-muted sm:hidden">
+                  Press &amp; hold the gold button above with your thumb
                 </p>
               </motion.div>
             ) : (
@@ -1082,19 +1101,19 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: EASE_OUT }}
-                className="flex flex-col gap-3.5 rounded-[18px] border gold-border-strong bg-pearl p-5"
+                className="flex flex-col gap-3.5 rounded-[18px] border gold-border-strong bg-pearl p-4 sm:p-5"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <span className="inline-flex items-center gap-1.5 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">
                       <Award className="h-3.5 w-3.5" /> Barista Extraction Score
                     </span>
-                    <h4 className="mt-0.5 font-serif text-[1.5rem] font-medium leading-tight text-ink">
+                    <h4 className="mt-0.5 font-serif text-[1.35rem] font-medium leading-tight text-ink sm:text-[1.5rem]">
                       {result.grade}
                     </h4>
                   </div>
                   <div
-                    className={`grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 font-serif text-[1.25rem] font-semibold tabular-nums ${
+                    className={`grid h-13 w-13 shrink-0 place-items-center rounded-full border-2 font-serif text-[1.18rem] font-semibold tabular-nums sm:h-14 sm:w-14 sm:text-[1.25rem] ${
                       result.tone === 'gold'
                         ? 'border-gold bg-white text-gold-deep shadow-[0_6px_18px_rgba(184,147,74,0.22)]'
                         : result.tone === 'amber'
@@ -1106,7 +1125,7 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
                   </div>
                 </div>
 
-                <p className="text-[0.84rem] leading-[1.58] text-ink-secondary">
+                <p className="text-[0.82rem] leading-[1.58] text-ink-secondary sm:text-[0.84rem]">
                   {result.verdict}
                 </p>
 
@@ -1137,11 +1156,11 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
                   </div>
                 </div>
 
-                <div className="border-l-2 border-gold bg-white px-3 py-2 text-[0.78rem] leading-[1.5] text-ink-secondary">
+                <div className="border-l-2 border-gold bg-white px-3 py-2 text-[0.77rem] leading-[1.5] text-ink-secondary sm:text-[0.78rem]">
                   <strong className="text-gold-deep">Dial-In Tip:</strong> {result.tip}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="grid grid-cols-1 gap-2 pt-1 sm:flex sm:flex-wrap sm:items-center">
                   <button
                     type="button"
                     onClick={() => resetStudio()}
@@ -1168,7 +1187,7 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
                   {logged && (
                     <Link
                       to="/journal"
-                      className="text-[0.72rem] font-semibold text-gold-deep underline underline-offset-4 hover:text-ink"
+                      className="text-center text-[0.72rem] font-semibold text-gold-deep underline underline-offset-4 hover:text-ink"
                     >
                       View Journal →
                     </Link>
@@ -1177,6 +1196,7 @@ export const InteractivePourStudio = memo(function InteractivePourStudio() {
               </motion.div>
             )}
           </AnimatePresence>
+          </div>
         </div>
       </div>
     </div>

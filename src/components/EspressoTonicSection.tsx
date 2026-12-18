@@ -140,7 +140,7 @@ const TonicCard = memo(function TonicCard({
             </span>
           </div>
 
-          <div className={`grid gap-2 ${onTryInLab ? 'grid-cols-3' : 'grid-cols-2'}`}>
+          <div className={`grid gap-1.5 sm:gap-2 ${onTryInLab ? 'grid-cols-3' : 'grid-cols-2'}`}>
             {onTryInLab && (
               <button
                 type="button"
@@ -148,9 +148,9 @@ const TonicCard = memo(function TonicCard({
                   e.stopPropagation();
                   onTryInLab(combo);
                 }}
-                className="inline-flex items-center justify-center gap-1 rounded-full border gold-border-strong bg-gold-pale px-2.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.07em] text-gold-deep transition-colors hover:border-gold hover:text-ink active:scale-[0.97]"
+                className="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border gold-border-strong bg-gold-pale px-2 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.06em] text-gold-deep transition-colors hover:border-gold hover:text-ink active:scale-[0.97] sm:px-2.5 sm:text-[0.68rem]"
               >
-                <FlaskConical className="h-3 w-3" /> Lab
+                <FlaskConical className="h-3 w-3 shrink-0" /> Lab
               </button>
             )}
             <button
@@ -159,9 +159,9 @@ const TonicCard = memo(function TonicCard({
                 e.stopPropagation();
                 onCopy(combo);
               }}
-              className="inline-flex items-center justify-center gap-1 rounded-full border gold-border-strong bg-white px-2.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.07em] text-ink transition-colors hover:border-gold hover:text-gold-deep active:scale-[0.97]"
+              className="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border gold-border-strong bg-white px-2 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.06em] text-ink transition-colors hover:border-gold hover:text-gold-deep active:scale-[0.97] sm:px-2.5 sm:text-[0.68rem]"
             >
-              <Copy className="h-3 w-3 text-gold-deep" /> Copy
+              <Copy className="h-3 w-3 shrink-0 text-gold-deep" /> Copy
             </button>
             <button
               type="button"
@@ -170,9 +170,9 @@ const TonicCard = memo(function TonicCard({
                 e.stopPropagation();
                 onDownload(combo);
               }}
-              className="inline-flex items-center justify-center gap-1 rounded-full border gold-border bg-pearl px-2.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.07em] text-gold-deep transition-colors hover:border-gold hover:bg-gold-pale hover:text-ink active:scale-[0.97] disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border gold-border bg-pearl px-2 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.06em] text-gold-deep transition-colors hover:border-gold hover:bg-gold-pale hover:text-ink active:scale-[0.97] disabled:opacity-60 sm:px-2.5 sm:text-[0.68rem]"
             >
-              <Download className="h-3 w-3" />
+              <Download className="h-3 w-3 shrink-0" />
               {isExporting ? '…' : 'PNG'}
             </button>
           </div>
@@ -356,7 +356,7 @@ export const EspressoTonicSection = memo(function EspressoTonicSection({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.48, ease: EASE_OUT }}
-        className="soft-card-shadow corner-frame mb-8 grid gap-5 rounded-[20px] border gold-border-strong bg-white p-6 md:grid-cols-[1.2fr_1fr]"
+        className="soft-card-shadow corner-frame mb-8 grid gap-4 rounded-[20px] border gold-border-strong bg-white p-4.5 sm:gap-5 sm:p-6 md:grid-cols-[1.2fr_1fr]"
       >
         <div>
           <span className="mb-1.5 inline-flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">

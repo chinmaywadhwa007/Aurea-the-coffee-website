@@ -107,12 +107,12 @@ export const Header = memo(function Header({
             : 'header-frosted gold-border'
         }`}
       >
-        <div className="mx-auto flex h-full w-[min(100%-24px,1240px)] items-center justify-between gap-3 sm:w-[min(100%-48px,1240px)] sm:gap-4">
+        <div className="mx-auto flex h-full w-[min(100%-20px,1240px)] items-center justify-between gap-2 sm:w-[min(100%-48px,1240px)] sm:gap-4">
           {/* Left: Brand Signature */}
           <Link
             to="/"
             aria-label="AURÉA Home"
-            className="group shrink-0 rounded-full py-1 pr-2 transition-transform duration-200 hover:scale-[1.015] active:scale-[0.985]"
+            className="group shrink-0 rounded-full py-1 pr-1 transition-transform duration-200 hover:scale-[1.015] active:scale-[0.985] sm:pr-2"
           >
             <BrandLogo size="sm" hideSubtitleOnMobile />
           </Link>
@@ -184,14 +184,14 @@ export const Header = memo(function Header({
           </nav>
 
           {/* Right: Unified Atelier Utility Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             {/* Quick Command Search */}
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label={`Open quick search (${shortcutLabel})`}
               title={`Quick Search (${shortcutLabel})`}
-              className="group inline-flex h-9 items-center gap-2 rounded-full border gold-border bg-pearl/90 px-3 text-[0.74rem] text-ink-secondary transition-[border-color,background-color,color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-white hover:text-ink hover:shadow-[0_4px_14px_rgba(184,147,74,0.14)] active:scale-[0.97]"
+              className="group inline-flex h-8 w-8 items-center justify-center gap-2 rounded-full border gold-border bg-pearl/90 text-[0.74rem] text-ink-secondary transition-[border-color,background-color,color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-white hover:text-ink hover:shadow-[0_4px_14px_rgba(184,147,74,0.14)] active:scale-[0.97] sm:h-9 sm:w-auto sm:px-3"
             >
               <Search className="h-3.5 w-3.5 text-gold-deep transition-transform duration-200 group-hover:scale-110" />
               <span className="hidden text-[0.73rem] font-medium xl:inline">Search</span>
@@ -209,7 +209,7 @@ export const Header = memo(function Header({
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'porcelain' ? 'Obsidian dark' : 'Porcelain light'} theme`}
               title={theme === 'porcelain' ? 'Switch to Obsidian & Gold' : 'Switch to Porcelain & Gold'}
-              className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border gold-border bg-pearl/90 text-gold-deep transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-white hover:shadow-[0_4px_14px_rgba(184,147,74,0.16)] active:scale-[0.95]"
+              className="relative grid h-8 w-8 place-items-center overflow-hidden rounded-full border gold-border bg-pearl/90 text-gold-deep transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-white hover:shadow-[0_4px_14px_rgba(184,147,74,0.16)] active:scale-[0.95] sm:h-9 sm:w-9"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {theme === 'porcelain' ? (
@@ -277,7 +277,7 @@ export const Header = memo(function Header({
                 data-saved-list-target="true"
                 onClick={onOpenSaved}
                 aria-label={`Open saved tasting list (${savedCount} saved)`}
-                className={`group relative inline-flex h-9 items-center gap-2 rounded-full border px-3 text-[0.72rem] font-semibold uppercase tracking-[0.09em] transition-[border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_6px_18px_rgba(184,147,74,0.18)] active:scale-[0.97] sm:pl-3.5 sm:pr-2 ${
+                className={`group relative inline-flex h-8 items-center gap-1.5 rounded-full border px-2 text-[0.7rem] font-semibold uppercase tracking-[0.09em] transition-[border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_6px_18px_rgba(184,147,74,0.18)] active:scale-[0.97] sm:h-9 sm:gap-2 sm:pl-3.5 sm:pr-2 sm:text-[0.72rem] ${
                   savedCount > 0
                     ? 'border-gold/60 bg-gold-pale/80 text-ink hover:bg-gold-pale'
                     : 'gold-border-strong bg-white text-ink hover:bg-pearl'
@@ -312,7 +312,7 @@ export const Header = memo(function Header({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border gold-border-strong bg-white text-ink transition-colors hover:border-gold lg:hidden"
+              className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border gold-border-strong bg-white text-ink transition-colors hover:border-gold sm:h-9 sm:w-9 lg:hidden"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {menuOpen ? (
@@ -369,7 +369,7 @@ export const Header = memo(function Header({
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.24, ease: EASE_OUT }}
               aria-label="Mobile navigation"
-              className="header-frosted-scrolled fixed inset-x-0 top-[66px] z-50 border-b gold-border-strong px-5 py-5 shadow-[0_18px_40px_rgba(0,0,0,0.18)] lg:hidden"
+              className="header-frosted-scrolled fixed inset-x-0 top-[66px] z-50 max-h-[calc(100dvh-66px)] overflow-y-auto overscroll-contain border-b gold-border-strong px-5 py-4 pb-[calc(20px+env(safe-area-inset-bottom))] shadow-[0_18px_40px_rgba(0,0,0,0.18)] lg:hidden"
             >
               <ul className="flex flex-col gap-1">
                 {NAV_ITEMS.map((item, idx) => (
