@@ -60,6 +60,7 @@ const CHAPTER_LINKS = [
 ] as const;
 
 const DECK_LINKS = [
+  { to: '/guide#pour-studio', label: 'Hold-to-Pour Extraction Studio' },
   { to: '/pairings#milk-lab', label: `Milk & Plant-Milk Lab (${MILK_PROFILES.length})` },
   { to: '/pairings#espresso-tonics', label: `${ESPRESSO_TONICS.length} Espresso Tonic Combos` },
   { to: '/pairings#world-signatures', label: `${WORLD_SIGNATURES.length} World Heritage Coffees` },

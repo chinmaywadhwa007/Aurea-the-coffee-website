@@ -27,6 +27,7 @@ const ALL_ITEMS: SearchItem[] = [
   { id: 'pg-atlas', group: 'Pages', title: 'Coffee Atlas', subtitle: `All ${COFFEE_DRINKS.length} coffee types & ratios`, to: '/atlas', kind: 'page' },
   { id: 'pg-pairings', group: 'Pages', title: 'Pairing Lab', subtitle: 'Interactive cup builder & matrix', to: '/pairings', kind: 'page' },
   { id: 'pg-guide', group: 'Pages', title: 'Brew Guide & Timer', subtitle: 'Watch-bezel timer, roasts & grinds', to: '/guide', kind: 'page' },
+  { id: 'pg-pour-studio', group: 'Tools', title: 'Hold-to-Pour Extraction Studio', subtitle: 'Interactive 9-bar espresso & V60 bloom simulator', to: '/guide#pour-studio', kind: 'page' },
   { id: 'pg-caffeine', group: 'Tools', title: 'Caffeine & Sleep Cutoff', subtitle: 'Track daily mg vs 400 mg limit', to: '/guide#caffeine-calc', kind: 'page' },
   { id: 'pg-trouble', group: 'Tools', title: 'Taste Troubleshooting', subtitle: 'Fix bitter, sour, watery or flat cups', to: '/guide#troubleshooter', kind: 'page' },
   { id: 'pg-journal', group: 'Pages', title: 'My Brew Journal', subtitle: 'Log brews, ratings & export CSV/JSON', to: '/journal', kind: 'page' },

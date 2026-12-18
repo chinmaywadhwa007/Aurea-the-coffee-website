@@ -5,11 +5,13 @@ import { BrewTimer } from '../components/BrewTimer';
 import { CaffeineCalculator } from '../components/CaffeineCalculator';
 import { ChapterBridge } from '../components/ChapterBridge';
 import { GuideSection } from '../components/GuideSection';
+import { InteractivePourStudio } from '../components/InteractivePourStudio';
 import { PageHeader } from '../components/PageHeader';
 import { TasteTroubleshooter } from '../components/TasteTroubleshooter';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const JUMP_LINKS = [
+  { id: 'pour-studio', href: '#pour-studio', label: 'Hold-to-Pour Studio' },
   { id: 'brew-timer', href: '#brew-timer', label: 'Brew Timer' },
   { id: 'caffeine-calc', href: '#caffeine-calc', label: 'Caffeine Cutoff' },
   { id: 'troubleshooter', href: '#troubleshooter', label: 'Taste Fixes' },
@@ -19,7 +21,7 @@ const JUMP_LINKS = [
 type GuideSectionId = (typeof JUMP_LINKS)[number]['id'];
 
 const GuideJumpBar = memo(function GuideJumpBar() {
-  const [activeId, setActiveId] = useState<GuideSectionId>('brew-timer');
+  const [activeId, setActiveId] = useState<GuideSectionId>('pour-studio');
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -121,7 +123,7 @@ export function GuidePage() {
   const { hash } = useLocation();
 
   useEffect(() => {
-    const valid = ['#brew-timer', '#caffeine-calc', '#troubleshooter', '#guide'];
+    const valid = ['#pour-studio', '#brew-timer', '#caffeine-calc', '#troubleshooter', '#guide'];
     if (valid.includes(hash)) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -136,7 +138,7 @@ export function GuidePage() {
         sectionNum="04 — Craft & Daily Tools"
         title="Brew Guide &"
         accent="Calculators"
-        description="Time every pour, track daily caffeine against your bedtime cutoff, diagnose bitter or sour cups in seconds, and master roast & grind."
+        description="Practice 9-bar espresso pulls and V60 blooms in the Hold-to-Pour Studio, time every pour, track daily caffeine, and master roast & grind."
         breadcrumb="Brew Guide"
       />
 
@@ -144,6 +146,7 @@ export function GuidePage() {
 
       <section className="pt-10 sm:pt-14">
         <div className="mx-auto w-[min(100%-32px,1240px)] space-y-10 sm:w-[min(100%-48px,1240px)]">
+          <InteractivePourStudio />
           <div id="brew-timer" className="scroll-mt-36">
             <BrewTimer />
           </div>
