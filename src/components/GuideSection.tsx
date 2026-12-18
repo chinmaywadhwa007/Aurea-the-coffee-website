@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { GRIND_SIZES, ROAST_LEVELS } from '../data/coffeeData';
 import type { RoastId } from '../types/coffee';
+import { ScrollTextReveal } from './ScrollTextReveal';
 
 function GrindScatter({ count, radius }: { count: number; radius: number }) {
   const goldenAngle = 2.3999632;
@@ -23,12 +24,12 @@ interface GuideSectionProps {
   hideHeader?: boolean;
 }
 
-export function GuideSection({ hideHeader = false }: GuideSectionProps) {
+export const GuideSection = memo(function GuideSection({ hideHeader = false }: GuideSectionProps) {
   const [roastId, setRoastId] = useState<RoastId>('medium');
   const current = ROAST_LEVELS.find((r) => r.id === roastId) ?? ROAST_LEVELS[1];
 
   return (
-    <section id="guide" className={`relative ${hideHeader ? 'py-12 sm:py-16' : 'py-20 sm:py-24'}`}>
+    <section id="guide" className={`scroll-mt-36 relative ${hideHeader ? 'py-12 sm:py-16' : 'py-20 sm:py-24'}`}>
       <div className="mx-auto w-[min(100%-32px,1240px)] sm:w-[min(100%-48px,1240px)]">
         {!hideHeader && (
           <div className="mb-12 flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
@@ -48,10 +49,12 @@ export function GuideSection({ hideHeader = false }: GuideSectionProps) {
         )}
 
         <div className="mb-9 grid items-stretch gap-7 lg:grid-cols-[0.92fr_1.08fr]">
-          <figure className="soft-card-shadow flex flex-col overflow-hidden rounded-[22px] border gold-border bg-white">
+          <figure className="soft-card-shadow perf-card flex flex-col overflow-hidden rounded-[22px] border gold-border bg-white">
             <img
               src="/assets/pour-over.jpg"
               alt="Brushed brass gooseneck kettle pouring hot water into a glass V60 pour-over dripper on pale marble in soft morning sunlight"
+              loading="lazy"
+              decoding="async"
               className="aspect-[4/3] w-full border-b gold-border object-cover"
             />
             <figcaption className="p-5 text-[0.85rem] leading-[1.6] text-ink-secondary">
@@ -145,18 +148,25 @@ export function GuideSection({ hideHeader = false }: GuideSectionProps) {
         {/* Grind Size Reference */}
         <div className="soft-card-shadow rounded-[22px] border gold-border bg-white p-6 sm:p-8">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-serif text-[2rem] font-normal text-ink">
-              Grind Size <em className="italic text-gold-deep">Reference</em>
-            </h3>
+            <ScrollTextReveal
+              as="h3"
+              text="Grind Size"
+              accent="Reference"
+              className="font-serif text-[2rem] font-normal text-ink"
+            />
             <span className="text-[0.84rem] text-ink-muted">
               Match particle texture to brew time for sweet, balanced extraction
             </span>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
-            {GRIND_SIZES.map((g) => (
-              <article
+            {GRIND_SIZES.map((g, idx) => (
+              <motion.article
                 key={g.name}
-                className="flex flex-col items-center gap-2 rounded-[14px] border gold-border bg-pearl px-3 py-5 text-center"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.36, delay: idx * 0.045, ease: [0.22, 1, 0.36, 1] }}
+                className="perf-card flex flex-col items-center gap-2 rounded-[14px] border gold-border bg-pearl px-3 py-5 text-center transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-gold"
               >
                 <div className="grid h-[68px] w-[68px] place-items-center rounded-full border gold-border-strong bg-white">
                   <GrindScatter count={g.count} radius={g.dotRadius} />
@@ -164,11 +174,11 @@ export function GuideSection({ hideHeader = false }: GuideSectionProps) {
                 <h4 className="font-serif text-[1.15rem] font-semibold text-ink">{g.name}</h4>
                 <span className="text-[0.72rem] font-medium text-gold-deep">{g.feel}</span>
                 <p className="text-[0.73rem] leading-[1.42] text-ink-muted">{g.methods}</p>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
       </div>
     </section>
   );
-}
+});

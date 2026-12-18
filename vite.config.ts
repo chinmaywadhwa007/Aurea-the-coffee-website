@@ -5,6 +5,18 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   base: '/',
   plugins: [react(), tailwindcss()],
+  optimizeDeps: {
+    include: [
+      'react',
+      'react-dom',
+      'react-dom/client',
+      'react-router',
+      'lucide-react',
+      'motion/react',
+      'gsap',
+      'gsap/ScrollTrigger',
+    ],
+  },
   server: {
     port: 3000,
     strictPort: true,

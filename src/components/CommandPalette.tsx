@@ -4,6 +4,8 @@ import { ArrowRight, Coffee, Compass, Flame, Globe, Layers, Search, X } from 'lu
 import { AnimatePresence, motion } from 'motion/react';
 import { BEAN_SPECIES, COFFEE_DRINKS, ORIGINS, SIGNATURE_COMBOS } from '../data/coffeeData';
 import { ESPRESSO_TONICS } from '../data/espressoTonics';
+import { MILK_PROFILES } from '../data/milkGuide';
+import { WORLD_SIGNATURES } from '../data/worldSignatures';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -25,6 +27,9 @@ const ALL_ITEMS: SearchItem[] = [
   { id: 'pg-atlas', group: 'Pages', title: 'Coffee Atlas', subtitle: `All ${COFFEE_DRINKS.length} coffee types & ratios`, to: '/atlas', kind: 'page' },
   { id: 'pg-pairings', group: 'Pages', title: 'Pairing Lab', subtitle: 'Interactive cup builder & matrix', to: '/pairings', kind: 'page' },
   { id: 'pg-guide', group: 'Pages', title: 'Brew Guide & Timer', subtitle: 'Watch-bezel timer, roasts & grinds', to: '/guide', kind: 'page' },
+  { id: 'pg-caffeine', group: 'Tools', title: 'Caffeine & Sleep Cutoff', subtitle: 'Track daily mg vs 400 mg limit', to: '/guide#caffeine-calc', kind: 'page' },
+  { id: 'pg-trouble', group: 'Tools', title: 'Taste Troubleshooting', subtitle: 'Fix bitter, sour, watery or flat cups', to: '/guide#troubleshooter', kind: 'page' },
+  { id: 'pg-journal', group: 'Pages', title: 'My Brew Journal', subtitle: 'Log brews, ratings & export CSV/JSON', to: '/journal', kind: 'page' },
   { id: 'pg-discover', group: 'Pages', title: 'Coffee Concierge Quiz', subtitle: '3-question personalized recommendation', to: '/discover', kind: 'page' },
   ...COFFEE_DRINKS.map<SearchItem>((d) => ({
     id: `dr-${d.id}`,
@@ -64,6 +69,22 @@ const ALL_ITEMS: SearchItem[] = [
     title: t.name,
     subtitle: `${t.family} · ${t.formula}`,
     to: `/pairings?tonic=${t.id}#espresso-tonics`,
+    kind: 'combo',
+  })),
+  ...WORLD_SIGNATURES.map<SearchItem>((w) => ({
+    id: `ws-${w.id}`,
+    group: 'World Heritage',
+    title: w.name,
+    subtitle: `${w.country} · ${w.localName}`,
+    to: `/pairings?signature=${w.id}#world-signatures`,
+    kind: 'drink',
+  })),
+  ...MILK_PROFILES.map<SearchItem>((m) => ({
+    id: `mk-${m.id}`,
+    group: 'Milk Lab',
+    title: m.name,
+    subtitle: `${m.type} · ${m.tasteNote}`,
+    to: '/pairings#milk-lab',
     kind: 'combo',
   })),
 ];

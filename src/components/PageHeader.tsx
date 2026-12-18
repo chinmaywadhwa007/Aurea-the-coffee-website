@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router';
 import { ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -10,7 +11,7 @@ interface PageHeaderProps {
   breadcrumb: string;
 }
 
-export function PageHeader({ sectionNum, title, accent, description, breadcrumb }: PageHeaderProps) {
+export const PageHeader = memo(function PageHeader({ sectionNum, title, accent, description, breadcrumb }: PageHeaderProps) {
   return (
     <div className="page-header-tint border-b gold-border pb-8 pt-7 sm:pb-12 sm:pt-12">
       <div className="mx-auto w-[min(100%-32px,1240px)] sm:w-[min(100%-48px,1240px)]">
@@ -43,4 +44,4 @@ export function PageHeader({ sectionNum, title, accent, description, breadcrumb 
       </div>
     </div>
   );
-}
+});

@@ -1,9 +1,11 @@
 import { Link, useOutletContext } from 'react-router';
-import { ArrowRight, Bookmark, Compass } from 'lucide-react';
+import { ArrowRight, Bookmark } from 'lucide-react';
 import { motion } from 'motion/react';
+import { ConciergeQuoteBand } from '../components/ConciergeQuoteBand';
 import { CupIllustration } from '../components/CupIllustration';
 import { Hero } from '../components/Hero';
 import type { AppOutletContext } from '../components/Layout';
+import { ScrollTextReveal } from '../components/ScrollTextReveal';
 import { Ticker } from '../components/Ticker';
 import { COFFEE_DRINKS, TOTAL_LAB_COMBINATIONS } from '../data/coffeeData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -96,9 +98,12 @@ export function HomePage() {
               <span className="mb-2 block font-serif text-[1rem] tracking-[0.14em] text-gold-deep">
                 Explore The Atlas
               </span>
-              <h2 className="font-serif text-[clamp(2.2rem,3.8vw,3.2rem)] font-normal leading-[1.08] text-ink">
-                Four Dedicated <em className="italic text-gold-deep">Chapters</em>
-              </h2>
+              <ScrollTextReveal
+                as="h2"
+                text="Four Dedicated"
+                accent="Chapters"
+                className="font-serif text-[clamp(2.2rem,3.8vw,3.2rem)] font-normal leading-[1.08] text-ink"
+              />
             </div>
             <p className="max-w-[420px] text-[0.96rem] leading-[1.68] text-ink-muted">
               Press{' '}
@@ -120,12 +125,14 @@ export function HomePage() {
               >
                 <Link
                   to={chapter.to}
-                  className="group flex h-full flex-col overflow-hidden rounded-[22px] border gold-border bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_16px_40px_rgba(0,0,0,0.14)]"
+                  className="perf-card group flex h-full flex-col overflow-hidden rounded-[22px] border gold-border bg-white transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_16px_40px_rgba(0,0,0,0.14)]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden border-b gold-border bg-champagne">
                     <img
                       src={chapter.image}
                       alt={chapter.alt}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <span className="absolute left-3.5 top-3.5 rounded-full border gold-border bg-white/95 px-2.5 py-0.5 font-serif text-[0.85rem] font-semibold text-gold-deep">
@@ -153,33 +160,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Deep Midnight Obsidian Pull-Quote Anchor Band */}
-      <section className="quote-band-surface relative overflow-hidden border-y border-gold/30 py-16 text-[#F6F2EA] sm:py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex w-[min(100%-32px,960px)] flex-col items-center gap-6 text-center"
-        >
-          <span className="inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-[#E8CC8C]">
-            <Compass className="h-3.5 w-3.5" /> Personal Coffee Concierge
-          </span>
-          <blockquote className="font-serif text-[clamp(2rem,4vw,3.1rem)] font-normal italic leading-[1.18] text-[#FAF7F0]">
-            “Not sure whether today calls for a sparkling Espresso Tonic or a quiet cardamom Cortado?”
-          </blockquote>
-          <p className="max-w-[540px] text-[0.94rem] leading-[1.68] text-[#C8CFDC]">
-            Answer three calm questions about temperature, flavor texture, and caffeine intensity to
-            receive a curated bean, drink recipe, and pairing recommendation.
-          </p>
-          <Link
-            to="/discover"
-            className="gold-gradient gold-shadow mt-1 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[0.8rem] font-medium uppercase tracking-[0.08em] text-white transition-transform hover:-translate-y-0.5"
-          >
-            Take the 3-Question Quiz <ArrowRight className="h-4 w-4" />
-          </Link>
-        </motion.div>
-      </section>
+      {/* Deep Midnight Obsidian Pull-Quote Anchor Band with GSAP ScrollTrigger Text Animation */}
+      <ConciergeQuoteBand />
 
       {/* Studio Photography Highlights Triptych */}
       <section className="py-20 sm:py-24">
@@ -189,9 +171,12 @@ export function HomePage() {
               <span className="mb-2 block font-serif text-[1rem] tracking-[0.14em] text-gold-deep">
                 Photographic Monographs
               </span>
-              <h2 className="font-serif text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] text-ink">
-                Iconic <em className="italic text-gold-deep">Rituals</em>
-              </h2>
+              <ScrollTextReveal
+                as="h2"
+                text="Iconic"
+                accent="Rituals"
+                className="font-serif text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] text-ink"
+              />
             </div>
             <Link
               to="/pairings"
@@ -212,12 +197,14 @@ export function HomePage() {
               >
                 <Link
                   to={item.id === 'espresso-tonic' ? '/pairings#espresso-tonics' : `/atlas/${item.id}`}
-                  className="group block overflow-hidden rounded-[22px] border gold-border bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_16px_40px_rgba(0,0,0,0.14)]"
+                  className="perf-card group block overflow-hidden rounded-[22px] border gold-border bg-white transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_16px_40px_rgba(0,0,0,0.14)]"
                 >
                   <div className="aspect-[4/3] overflow-hidden border-b gold-border bg-champagne">
                     <img
                       src={item.image}
                       alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
@@ -254,9 +241,12 @@ export function HomePage() {
               <span className="mb-2 block font-serif text-[1rem] tracking-[0.14em] text-gold-deep">
                 Cup Architecture Studies
               </span>
-              <h2 className="font-serif text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] text-ink">
-                Daily <em className="italic text-gold-deep">Classics</em>
-              </h2>
+              <ScrollTextReveal
+                as="h2"
+                text="Daily"
+                accent="Classics"
+                className="font-serif text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] text-ink"
+              />
             </div>
             <Link
               to="/atlas"
@@ -276,24 +266,28 @@ export function HomePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  className="group flex flex-col overflow-hidden rounded-[22px] border gold-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_38px_rgba(0,0,0,0.14)]"
+                  className="perf-card group flex flex-col overflow-hidden rounded-[22px] border gold-border bg-white transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_38px_rgba(0,0,0,0.14)]"
                 >
                   <div className="cup-stage relative grid h-[184px] place-items-center border-b gold-border">
                     <span className="absolute left-3.5 top-3.5 rounded-full border gold-border bg-white/95 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-gold-deep">
                       {drink.category}
                     </span>
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.84 }}
+                      animate={saved ? { scale: [1, 1.18, 1] } : { scale: 1 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       onClick={() => onToggleSave(drink.id)}
                       aria-label={`${saved ? 'Remove' : 'Save'} ${drink.name}`}
-                      className={`absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full border transition-all ${
+                      aria-pressed={saved}
+                      className={`absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full border transition-colors duration-200 ${
                         saved
-                          ? 'border-gold bg-gold text-white'
+                          ? 'border-gold bg-gold text-white shadow-[0_4px_14px_rgba(184,147,74,0.38)]'
                           : 'gold-border bg-white/95 text-ink-muted hover:border-gold hover:text-gold-deep'
                       }`}
                     >
                       <Bookmark className="h-3.5 w-3.5" fill={saved ? 'currentColor' : 'none'} />
-                    </button>
+                    </motion.button>
                     <Link
                       to={`/atlas/${drink.id}`}
                       className="transition-transform duration-500 group-hover:-translate-y-1"

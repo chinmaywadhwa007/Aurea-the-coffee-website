@@ -6,7 +6,10 @@ import {
   LAB_SERVES,
   LAYER_COLORS,
 } from '../data/coffeeData';
+import type { EspressoTonicCombo } from '../data/espressoTonics';
+import type { WorldSignature } from '../data/worldSignatures';
 import type {
+  BeanId,
   CoffeeDrink,
   CupLayer,
   CupShape,
@@ -56,6 +59,24 @@ export function evaluateLabCombo(lab: LabState): EvaluatedCombo {
     score = 98;
     verdict = `Barista gold standard: ${bean.notes} sings in effortless harmony with ${liquid.label.toLowerCase()}.`;
   } else if (
+    liquid.id === 'macadamia-milk' &&
+    (bean.id === 'arabica' || bean.id === 'excelsa')
+  ) {
+    score = 97;
+    verdict = `Buttery macadamia preserves bright ${bean.notes} with unmatched single-origin bean clarity.`;
+  } else if (
+    liquid.id === 'coconut-milk' &&
+    (serve.id === 'iced' || base.id === 'coldbrew' || bean.id === 'robusta')
+  ) {
+    score = 96;
+    verdict = `Tropical coconut velvet softens bold ${bean.label} roast edges into a lush chilled café pour.`;
+  } else if (
+    liquid.id === 'soy-milk' &&
+    ['cacao', 'cardamom', 'honey-cinnamon', 'vanilla'].includes(infusion.id)
+  ) {
+    score = 95;
+    verdict = `High-protein silky soy builds thick, durable foam that carries ${infusion.note} warmly.`;
+  } else if (
     liquid.id === 'oat-milk' &&
     ['honey-cinnamon', 'cardamom', 'salted-caramel', 'vanilla'].includes(infusion.id)
   ) {
@@ -94,6 +115,9 @@ export function evaluateLabCombo(lab: LabState): EvaluatedCombo {
   else if (liquid.id === 'oat-milk') core = `${bean.label} Oat Latte`;
   else if (liquid.id === 'whole-milk') core = `${bean.label} Velvet Cortado`;
   else if (liquid.id === 'almond-milk') core = `${bean.label} Almond Silk`;
+  else if (liquid.id === 'soy-milk') core = `${bean.label} Soy Cappuccino`;
+  else if (liquid.id === 'coconut-milk') core = `${bean.label} Coconut Velvet`;
+  else if (liquid.id === 'macadamia-milk') core = `${bean.label} Macadamia Flat White`;
   else if (liquid.id === 'hot-water') core = `${bean.label} Long Black`;
 
   const layers: CupLayer[] = [];
@@ -171,4 +195,82 @@ export function mapDrinkToLabState(drink: CoffeeDrink): LabState {
     infusion: infusionMap[drink.id] ?? 'pure',
     serve: drink.category === 'Cold & Iced' ? 'iced' : 'hot',
   };
+}
+
+/** Maps all 6/6 Milk Lab profiles directly to an optimal Pairing Lab preset */
+export function mapMilkToLabState(milkId: string): LabState {
+  switch (milkId) {
+    case 'whole':
+      return { base: 'espresso', bean: 'arabica', liquid: 'whole-milk', infusion: 'pure', serve: 'hot' };
+    case 'oat':
+      return { base: 'ristretto', bean: 'arabica', liquid: 'oat-milk', infusion: 'honey-cinnamon', serve: 'hot' };
+    case 'almond':
+      return { base: 'espresso', bean: 'excelsa', liquid: 'almond-milk', infusion: 'cacao', serve: 'hot' };
+    case 'soy':
+      return { base: 'espresso', bean: 'arabica', liquid: 'soy-milk', infusion: 'cardamom', serve: 'hot' };
+    case 'coconut':
+      return { base: 'coldbrew', bean: 'robusta', liquid: 'coconut-milk', infusion: 'vanilla', serve: 'iced' };
+    case 'macadamia':
+      return { base: 'ristretto', bean: 'arabica', liquid: 'macadamia-milk', infusion: 'pure', serve: 'hot' };
+    default:
+      return { base: 'espresso', bean: 'arabica', liquid: 'whole-milk', infusion: 'pure', serve: 'hot' };
+  }
+}
+
+/** Maps any of the 18 Espresso Tonics directly into the Pairing Lab */
+export function mapTonicToLabState(tonic: EspressoTonicCombo): LabState {
+  const hay = `${tonic.name} ${tonic.bean} ${tonic.family} ${tonic.notes.join(' ')} ${tonic.formula}`.toLowerCase();
+
+  let bean: BeanId = 'arabica';
+  if (hay.includes('robusta')) bean = 'robusta';
+  else if (hay.includes('liberica')) bean = 'liberica';
+  else if (hay.includes('excelsa') || hay.includes('cherry') || hay.includes('hibiscus')) bean = 'excelsa';
+
+  let infusion: LabInfusionId = 'orange-zest';
+  if (hay.includes('cardamom') || hay.includes('ginger')) infusion = 'cardamom';
+  else if (hay.includes('vanilla')) infusion = 'vanilla';
+  else if (hay.includes('cacao') || hay.includes('chocolate')) infusion = 'cacao';
+  else if (hay.includes('honey') || hay.includes('cinnamon')) infusion = 'honey-cinnamon';
+  else if (hay.includes('caramel') || hay.includes('maple')) infusion = 'salted-caramel';
+  else if (hay.includes('salt')) infusion = 'sea-salt-cream';
+  else if (tonic.family === 'Citrus & Bright' || tonic.cupGarnish === 'citrus') infusion = 'orange-zest';
+  else infusion = 'pure';
+
+  return {
+    base: hay.includes('cold brew') ? 'coldbrew' : 'espresso',
+    bean,
+    liquid: 'tonic',
+    infusion,
+    serve: 'iced',
+  };
+}
+
+/** Maps all 8 World Iced & Heritage Signatures directly into the Pairing Lab */
+export function mapWorldSignatureToLabState(sig: WorldSignature): LabState {
+  switch (sig.id) {
+    case 'ca-phe-trung':
+      return { base: 'espresso', bean: 'robusta', liquid: 'condensed', infusion: 'vanilla', serve: 'whipped' };
+    case 'ca-phe-muoi':
+      return { base: 'espresso', bean: 'robusta', liquid: 'condensed', infusion: 'sea-salt-cream', serve: 'iced' };
+    case 'freddo-espresso':
+      return { base: 'espresso', bean: 'robusta', liquid: 'none', infusion: 'pure', serve: 'iced' };
+    case 'mazagran':
+      return { base: 'espresso', bean: 'arabica', liquid: 'tonic', infusion: 'orange-zest', serve: 'iced' };
+    case 'einspanner':
+      return { base: 'espresso', bean: 'arabica', liquid: 'hot-water', infusion: 'sea-salt-cream', serve: 'whipped' };
+    case 'japanese-flash':
+      return { base: 'pourover', bean: 'arabica', liquid: 'none', infusion: 'pure', serve: 'iced' };
+    case 'shakerato':
+      return { base: 'espresso', bean: 'arabica', liquid: 'none', infusion: 'vanilla', serve: 'iced' };
+    case 'kaisermelange':
+      return { base: 'pourover', bean: 'arabica', liquid: 'none', infusion: 'honey-cinnamon', serve: 'hot' };
+    default:
+      return {
+        base: 'espresso',
+        bean: sig.bean.toLowerCase().includes('robusta') ? 'robusta' : 'arabica',
+        liquid: 'none',
+        infusion: 'pure',
+        serve: sig.serve === 'Iced' ? 'iced' : 'hot',
+      };
+  }
 }

@@ -84,8 +84,10 @@
     color: var(--text-ink);
     background-color: var(--surface-canvas);
     background-image:
-      radial-gradient(circle at 12% 8%, var(--ambient-a) 0%, transparent 40%),
-      radial-gradient(circle at 88% 36%, var(--ambient-b) 0%, transparent 44%);
+      radial-gradient(circle at 12% 18%, var(--ambient-a) 0%, transparent 48%),
+      radial-gradient(circle at 88% 58%, var(--ambient-b) 0%, transparent 50%);
+    background-size: 100% 1080px;
+    background-repeat: no-repeat;
     overflow-x: clip;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
@@ -134,6 +136,19 @@
     transform: translateX(120%);
   }
 
+  /* Lightweight gold gradient for metric bars without pseudo-element sheen overhead */
+  .gold-bar {
+    background: linear-gradient(90deg, #9C7834 0%, #CCA95E 58%, #B8934A 100%);
+  }
+
+  .gold-bar-rtl {
+    background: linear-gradient(270deg, #9C7834 0%, #CCA95E 58%, #B8934A 100%);
+  }
+
+  .perf-card {
+    contain: layout style;
+  }
+
   .gold-border {
     border-color: var(--border-gold);
   }
@@ -172,6 +187,7 @@
 
   .cup-stage {
     background: linear-gradient(180deg, var(--surface-glass-top) 0%, var(--surface-glass-bot) 100%);
+    contain: layout style paint;
   }
 
   .header-frosted {
@@ -304,6 +320,31 @@
   animation: marquee-scroll 36s linear infinite;
 }
 
+.marquee-paused .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes compass-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer-compass-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: compass-spin 42s linear infinite;
+}
+
+.footer-paused .footer-compass-ring,
+.footer-paused .steam-wisp {
+  animation-play-state: paused;
+}
+
 /* Delicate SVG steam wisps & tonic fizz */
 @keyframes steam-drift {
   0% {
@@ -356,11 +397,53 @@
   animation: bubble-rise 2.8s linear infinite;
 }
 
+/* Pause infinite SVG micro-animations on card thumbnails until hovered/focused,
+   preventing dozens of off-screen SVG repaints per frame during scroll */
+.cup-ambient-hover .steam-wisp,
+.cup-ambient-hover .tonic-bubble {
+  animation-play-state: paused;
+}
+
+.cup-ambient-hover .steam-wisp {
+  opacity: 0.36;
+}
+
+.cup-ambient-hover .tonic-bubble {
+  opacity: 0.52;
+}
+
+.group:hover .cup-ambient-hover .steam-wisp,
+.group:focus-within .cup-ambient-hover .steam-wisp,
+.cup-ambient-hover:hover .steam-wisp,
+.group:hover .cup-ambient-hover .tonic-bubble,
+.group:focus-within .cup-ambient-hover .tonic-bubble,
+.cup-ambient-hover:hover .tonic-bubble {
+  animation-play-state: running;
+}
+
+/* Pause large cup ambient SVG animations when scrolled out of viewport */
+.cup-paused .steam-wisp,
+.cup-paused .tonic-bubble {
+  animation-play-state: paused;
+}
+
+/* Smooth animated SVG liquid layer transitions for interactive cups */
+.cup-layer-animated {
+  transition:
+    y 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    fill 0.36s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .cup-layer-animated {
+    transition: none;
+  }
 
   .animate-marquee,
   .steam-wisp,
-  .tonic-bubble {
+  .tonic-bubble,
+  .footer-compass-ring {
     animation: none;
   }
 

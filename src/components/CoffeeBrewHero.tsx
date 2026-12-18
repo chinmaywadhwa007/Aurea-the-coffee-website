@@ -236,6 +236,29 @@ export function CoffeeBrewHero({
           0
         );
       }
+
+      // Pause the infinite hero timeline & CSS steam when scrolled off-screen
+      const svgNode = rootRef.current;
+      let observer: IntersectionObserver | null = null;
+      if (svgNode && typeof IntersectionObserver !== 'undefined') {
+        observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              svgNode.classList.remove('cup-paused');
+              tl.resume();
+            } else {
+              svgNode.classList.add('cup-paused');
+              tl.pause();
+            }
+          },
+          { rootMargin: '60px' }
+        );
+        observer.observe(svgNode);
+      }
+
+      return () => {
+        observer?.disconnect();
+      };
     }, rootRef);
 
     return () => ctx.revert();

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Copy, Download, X } from 'lucide-react';
+import { Bookmark, ChevronLeft, ChevronRight, Copy, Download, FlaskConical, Share2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { EspressoTonicCombo } from '../data/espressoTonics';
 import { getTonicDetails } from '../utils/tonicDetails';
@@ -8,22 +8,30 @@ import { CupIllustration } from './CupIllustration';
 interface TonicDetailModalProps {
   combo: EspressoTonicCombo | null;
   indexLabel?: string;
+  saved: boolean;
+  onToggleSave: (id: string) => void;
+  onShare: (combo: EspressoTonicCombo) => void;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
   onCopy: (combo: EspressoTonicCombo) => void;
   onDownload: (combo: EspressoTonicCombo) => void;
+  onTryInLab?: (combo: EspressoTonicCombo) => void;
   isExporting: boolean;
 }
 
 export function TonicDetailModal({
   combo,
   indexLabel,
+  saved,
+  onToggleSave,
+  onShare,
   onClose,
   onPrev,
   onNext,
   onCopy,
   onDownload,
+  onTryInLab,
   isExporting,
 }: TonicDetailModalProps) {
   useEffect(() => {
@@ -159,16 +167,22 @@ export function TonicDetailModal({
                     Tasting Balance
                   </div>
                   <div className="grid gap-2">
-                    {Object.entries(details.tasting).map(([label, val]) => (
+                    {Object.entries(details.tasting).map(([label, val], idx) => (
                       <div
                         key={label}
                         className="grid grid-cols-[78px_1fr_30px] items-center gap-2.5 text-[0.74rem]"
                       >
                         <span className="text-ink-muted">{label}</span>
                         <div className="h-[5px] overflow-hidden rounded-full border border-gold/15 bg-white">
-                          <div
-                            className="gold-gradient h-full rounded-full"
-                            style={{ width: `${val}%` }}
+                          <motion.div
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: val / 100 }}
+                            transition={{
+                              duration: 0.5,
+                              delay: 0.08 + idx * 0.045,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="gold-bar h-full w-full origin-left rounded-full will-change-transform"
                           />
                         </div>
                         <span className="text-right font-semibold tabular-nums text-gold-deep">
@@ -233,15 +247,18 @@ export function TonicDetailModal({
                   </h3>
                   <ol className="grid gap-2">
                     {details.steps.map((step, i) => (
-                      <li
+                      <motion.li
                         key={i}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.28, delay: 0.06 + i * 0.045, ease: [0.22, 1, 0.36, 1] }}
                         className="flex items-start gap-3 rounded-[10px] border gold-border bg-pearl px-3.5 py-2.5 text-[0.82rem] leading-[1.52] text-ink-secondary"
                       >
                         <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold text-[0.64rem] font-semibold tabular-nums text-white">
                           {i + 1}
                         </span>
                         <span>{step}</span>
-                      </li>
+                      </motion.li>
                     ))}
                   </ol>
                 </div>
@@ -280,22 +297,46 @@ export function TonicDetailModal({
                 </div>
 
                 {/* Action Row */}
-                <div className="flex flex-wrap gap-2.5 border-t gold-border pt-4">
+                <div className="grid grid-cols-2 gap-2.5 border-t gold-border pt-4 sm:flex sm:flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => onToggleSave(combo.id)}
+                    className="gold-gradient gold-shadow col-span-2 inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-white sm:col-span-1"
+                  >
+                    <Bookmark className="h-3.5 w-3.5" fill={saved ? 'currentColor' : 'none'} />
+                    {saved ? 'Saved Tonic' : 'Save Tonic'}
+                  </button>
+                  {onTryInLab && (
+                    <button
+                      type="button"
+                      onClick={() => onTryInLab(combo)}
+                      className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-gold-pale px-4 py-2.5 text-[0.74rem] font-semibold uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:text-ink sm:col-span-1"
+                    >
+                      <FlaskConical className="h-3.5 w-3.5" /> Try in Lab
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => onCopy(combo)}
-                    className="gold-gradient gold-shadow inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-white"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep"
                   >
-                    <Copy className="h-3.5 w-3.5" /> Copy Full Recipe
+                    <Copy className="h-3.5 w-3.5 text-gold-deep" /> Copy
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onShare(combo)}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep"
+                  >
+                    <Share2 className="h-3.5 w-3.5 text-gold-deep" /> Share
                   </button>
                   <button
                     type="button"
                     disabled={isExporting}
                     onClick={() => onDownload(combo)}
-                    className="inline-flex items-center gap-2 rounded-full border gold-border-strong bg-white px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep disabled:opacity-60"
+                    className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full border gold-border bg-pearl px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:bg-gold-pale hover:text-ink disabled:opacity-60 sm:col-span-1"
                   >
-                    <Download className="h-3.5 w-3.5 text-gold-deep" />
-                    {isExporting ? 'Saving PNG…' : 'Download Card (PNG)'}
+                    <Download className="h-3.5 w-3.5" />
+                    {isExporting ? 'Saving PNG…' : 'Card PNG'}
                   </button>
                 </div>
               </div>

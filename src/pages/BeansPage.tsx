@@ -5,10 +5,19 @@ import { ChapterBridge } from '../components/ChapterBridge';
 import { CoffeeBeltMap } from '../components/CoffeeBeltMap';
 import { FlavorRadar } from '../components/FlavorRadar';
 import type { AppOutletContext } from '../components/Layout';
+import { LuxurySelect, type LuxurySelectOption } from '../components/LuxurySelect';
 import { PageHeader } from '../components/PageHeader';
+import { ScrollTextReveal } from '../components/ScrollTextReveal';
 import { BEAN_SPECIES } from '../data/coffeeData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import type { BeanId } from '../types/coffee';
+
+const BEAN_SELECT_OPTIONS: readonly LuxurySelectOption[] = BEAN_SPECIES.map((b) => ({
+  value: b.id,
+  label: b.name,
+  meta: `${b.share} · ${b.caffeineLabel}`,
+  swatch: b.swatch,
+}));
 
 export function BeansPage() {
   useDocumentTitle('Bean Species & Map');
@@ -55,9 +64,12 @@ export function BeansPage() {
                 <span className="eyebrow-rule mb-1.5 inline-flex items-center gap-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold-deep">
                   Flavor Radar Comparator
                 </span>
-                <h2 className="font-serif text-[1.9rem] font-medium text-ink">
-                  Compare Any Two Species
-                </h2>
+                <ScrollTextReveal
+                  as="h2"
+                  text="Compare Any Two"
+                  accent="Species"
+                  className="font-serif text-[1.9rem] font-medium text-ink"
+                />
               </div>
               <span className="text-[0.82rem] text-ink-muted">
                 See sweetness, acidity, body &amp; caffeine at a glance
@@ -66,18 +78,18 @@ export function BeansPage() {
 
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto_1fr]">
               <div className="flex flex-col gap-4 rounded-[16px] border gold-border bg-pearl p-5">
-                <label className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">
+                <label htmlFor="beansCompareA" className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">
                   Species A (Solid Gold)
                 </label>
-                <select
+                <LuxurySelect
+                  id="beansCompareA"
+                  ariaLabel="Select Species A"
+                  variant="pill"
                   value={beanA}
-                  onChange={(e) => setBeanA(e.target.value as BeanId)}
-                  className="gold-select cursor-pointer rounded-full border gold-border-strong bg-white py-2.5 pl-4 pr-10 text-[0.88rem] font-medium text-ink"
-                >
-                  {BEAN_SPECIES.map((b) => (
-                    <option key={b.id} value={b.id}>{b.name} ({b.share})</option>
-                  ))}
-                </select>
+                  options={BEAN_SELECT_OPTIONS}
+                  onChange={(val) => setBeanA(val as BeanId)}
+                  triggerClassName="bg-white"
+                />
                 <p className="text-[0.84rem] leading-[1.6] text-ink-secondary">{speciesA.description}</p>
                 <div className="text-[0.76rem] text-ink-muted">
                   <strong className="text-ink">Best For:</strong> {speciesA.bestFor}
@@ -104,18 +116,18 @@ export function BeansPage() {
               </div>
 
               <div className="flex flex-col gap-4 rounded-[16px] border gold-border bg-pearl p-5">
-                <label className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">
+                <label htmlFor="beansCompareB" className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">
                   Species B (Dashed Espresso)
                 </label>
-                <select
+                <LuxurySelect
+                  id="beansCompareB"
+                  ariaLabel="Select Species B"
+                  variant="pill"
                   value={beanB}
-                  onChange={(e) => setBeanB(e.target.value as BeanId)}
-                  className="gold-select cursor-pointer rounded-full border gold-border-strong bg-white py-2.5 pl-4 pr-10 text-[0.88rem] font-medium text-ink"
-                >
-                  {BEAN_SPECIES.map((b) => (
-                    <option key={b.id} value={b.id}>{b.name} ({b.share})</option>
-                  ))}
-                </select>
+                  options={BEAN_SELECT_OPTIONS}
+                  onChange={(val) => setBeanB(val as BeanId)}
+                  triggerClassName="bg-white"
+                />
                 <p className="text-[0.84rem] leading-[1.6] text-ink-secondary">{speciesB.description}</p>
                 <div className="text-[0.76rem] text-ink-muted">
                   <strong className="text-ink">Best For:</strong> {speciesB.bestFor}

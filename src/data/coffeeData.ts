@@ -831,8 +831,11 @@ export const LAB_BEANS: LabBeanOption[] = [
 export const LAB_LIQUIDS: LabLiquidOption[] = [
   { id: 'none', label: 'Pure Black', ml: 0, color: null, sweetness: 0, cream: 0, tempPref: 'any' },
   { id: 'whole-milk', label: 'Whole Milk', ml: 120, color: LAYER_COLORS.milk, sweetness: 24, cream: 52, tempPref: 'any' },
-  { id: 'oat-milk', label: 'Barista Oat Milk', ml: 120, color: '#EFE8DA', sweetness: 34, cream: 48, tempPref: 'any' },
-  { id: 'almond-milk', label: 'Roasted Almond Milk', ml: 120, color: '#F3EEE5', sweetness: 22, cream: 32, tempPref: 'any' },
+  { id: 'oat-milk', label: 'Barista Oat', ml: 120, color: '#EFE8DA', sweetness: 34, cream: 48, tempPref: 'any' },
+  { id: 'almond-milk', label: 'Roasted Almond', ml: 120, color: '#F3EEE5', sweetness: 22, cream: 32, tempPref: 'any' },
+  { id: 'soy-milk', label: 'Silky Soy', ml: 120, color: '#F0E9DA', sweetness: 26, cream: 44, tempPref: 'any' },
+  { id: 'coconut-milk', label: 'Coconut Milk', ml: 120, color: '#FAF7F1', sweetness: 32, cream: 50, tempPref: 'any' },
+  { id: 'macadamia-milk', label: 'Macadamia Milk', ml: 120, color: '#F6F1E6', sweetness: 25, cream: 48, tempPref: 'any' },
   { id: 'condensed', label: 'Condensed Milk', ml: 45, color: LAYER_COLORS.condensed, sweetness: 72, cream: 58, tempPref: 'any' },
   { id: 'tonic', label: 'Botanical Tonic', ml: 150, color: LAYER_COLORS.tonic, sweetness: 38, cream: 0, tempPref: 'cold' },
   { id: 'hot-water', label: 'Hot Spring Water', ml: 130, color: '#7D4E31', sweetness: 0, cream: 0, tempPref: 'hot' },

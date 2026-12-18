@@ -1,21 +1,35 @@
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { COFFEE_DRINKS } from '../data/coffeeData';
-import { useSavedDrinks } from '../hooks/useSavedDrinks';
+import { ESPRESSO_TONICS } from '../data/espressoTonics';
+import { WORLD_SIGNATURES } from '../data/worldSignatures';
+import { useSavedDrinks, type SavedCustomBuild } from '../hooks/useSavedDrinks';
 import { useTheme } from '../hooks/useTheme';
 import type { LabState } from '../types/coffee';
+import { emitSaveFlight } from '../utils/saveFlightBus';
+import { emitToast } from '../utils/toastBus';
 import { CommandPalette } from './CommandPalette';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { MobileBottomNav } from './MobileBottomNav';
 import { SavedDrawer } from './SavedDrawer';
+import { SaveFlightOverlay } from './SaveFlightOverlay';
 import { Toast } from './Toast';
 
 export interface AppOutletContext {
   savedIds: string[];
+  savedTonicIds: string[];
+  savedSignatureIds: string[];
+  savedBuilds: SavedCustomBuild[];
   isSaved: (id: string) => boolean;
+  isTonicSaved: (id: string) => boolean;
+  isSignatureSaved: (id: string) => boolean;
   onToggleSave: (id: string) => void;
+  onToggleSaveTonic: (id: string) => void;
+  onToggleSaveSignature: (id: string) => void;
+  onSaveCustomBuild: (build: Omit<SavedCustomBuild, 'id' | 'savedAt'>) => void;
+  onRemoveCustomBuild: (id: string) => void;
   notify: (msg: string) => void;
   lab: LabState;
   setLab: (next: LabState) => void;
@@ -23,13 +37,25 @@ export interface AppOutletContext {
 
 export function Layout() {
   const { pathname } = useLocation();
-  const { savedIds, toggleSave, clearSaved, isSaved } = useSavedDrinks();
+  const {
+    savedIds,
+    savedTonicIds,
+    savedSignatureIds,
+    savedBuilds,
+    totalCount,
+    toggleSave,
+    toggleSaveTonic,
+    toggleSaveSignature,
+    saveCustomBuild,
+    removeCustomBuild,
+    clearSaved,
+    isSaved,
+    isTonicSaved,
+    isSignatureSaved,
+  } = useSavedDrinks();
   const { theme, toggleTheme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
-  const toastTimerRef = useRef<number | null>(null);
 
   const [lab, setLab] = useState<LabState>({
     base: 'espresso',
@@ -44,18 +70,10 @@ export function Layout() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
     document.body.classList.toggle('modal-open', drawerOpen || searchOpen);
     return () => document.body.classList.remove('modal-open');
   }, [drawerOpen, searchOpen]);
 
-  // Global Cmd/Ctrl + K quick-jump shortcut
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -68,50 +86,127 @@ export function Layout() {
   }, []);
 
   const notify = useCallback((msg: string) => {
-    setToastMsg(msg);
-    if (toastTimerRef.current !== null) {
-      window.clearTimeout(toastTimerRef.current);
-    }
-    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 2600);
+    emitToast(msg);
   }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    toggleTheme();
+    emitToast(theme === 'porcelain' ? 'Obsidian & Gold theme activated' : 'Porcelain & Gold theme activated');
+  }, [theme, toggleTheme]);
+
+  const handleOpenSearch = useCallback(() => setSearchOpen(true), []);
+  const handleCloseSearch = useCallback(() => setSearchOpen(false), []);
+  const handleOpenSaved = useCallback(() => setDrawerOpen(true), []);
+  const handleCloseSaved = useCallback(() => setDrawerOpen(false), []);
+
+  const handleRemoveBuild = useCallback(
+    (id: string) => {
+      removeCustomBuild(id);
+      emitToast('Removed custom build');
+    },
+    [removeCustomBuild]
+  );
+
+  const handleLoadBuild = useCallback((nextLab: LabState, name: string) => {
+    setLab(nextLab);
+    emitToast(`Loaded "${name}" into Pairing Lab`);
+  }, []);
+
+  const handleClearAll = useCallback(() => {
+    clearSaved();
+    emitToast('Tasting list cleared');
+  }, [clearSaved]);
 
   const handleToggleSave = useCallback(
     (id: string) => {
       const drink = COFFEE_DRINKS.find((d) => d.id === id);
       const added = toggleSave(id);
+      if (added) emitSaveFlight();
       if (drink) {
-        notify(
-          added
-            ? `Saved ${drink.name} to Tasting List`
-            : `Removed ${drink.name} from Tasting List`
-        );
+        notify(added ? `Saved ${drink.name} to Tasting List` : `Removed ${drink.name}`);
       }
     },
     [notify, toggleSave]
   );
 
-  const contextValue: AppOutletContext = {
-    savedIds,
-    isSaved,
-    onToggleSave: handleToggleSave,
-    notify,
-    lab,
-    setLab,
-  };
+  const handleToggleSaveTonic = useCallback(
+    (id: string) => {
+      const tonic = ESPRESSO_TONICS.find((t) => t.id === id);
+      const added = toggleSaveTonic(id);
+      if (added) emitSaveFlight();
+      if (tonic) {
+        notify(added ? `Saved ${tonic.name} to Tonics list` : `Removed ${tonic.name}`);
+      }
+    },
+    [notify, toggleSaveTonic]
+  );
+
+  const handleToggleSaveSignature = useCallback(
+    (id: string) => {
+      const sig = WORLD_SIGNATURES.find((w) => w.id === id);
+      const added = toggleSaveSignature(id);
+      if (added) emitSaveFlight();
+      if (sig) {
+        notify(added ? `Saved ${sig.name} to Heritage list` : `Removed ${sig.name}`);
+      }
+    },
+    [notify, toggleSaveSignature]
+  );
+
+  const handleSaveCustomBuild = useCallback(
+    (build: Omit<SavedCustomBuild, 'id' | 'savedAt'>) => {
+      const added = saveCustomBuild(build);
+      if (added) emitSaveFlight();
+      notify(added ? `Saved "${build.name}" to Lab Builds` : `"${build.name}" is already saved`);
+    },
+    [notify, saveCustomBuild]
+  );
+
+  const contextValue = useMemo<AppOutletContext>(
+    () => ({
+      savedIds,
+      savedTonicIds,
+      savedSignatureIds,
+      savedBuilds,
+      isSaved,
+      isTonicSaved,
+      isSignatureSaved,
+      onToggleSave: handleToggleSave,
+      onToggleSaveTonic: handleToggleSaveTonic,
+      onToggleSaveSignature: handleToggleSaveSignature,
+      onSaveCustomBuild: handleSaveCustomBuild,
+      onRemoveCustomBuild: removeCustomBuild,
+      notify,
+      lab,
+      setLab,
+    }),
+    [
+      savedIds,
+      savedTonicIds,
+      savedSignatureIds,
+      savedBuilds,
+      isSaved,
+      isTonicSaved,
+      isSignatureSaved,
+      handleToggleSave,
+      handleToggleSaveTonic,
+      handleToggleSaveSignature,
+      handleSaveCustomBuild,
+      removeCustomBuild,
+      notify,
+      lab,
+    ]
+  );
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-alabaster text-ink transition-colors duration-300">
         <Header
-          scrolled={scrolled}
-          savedCount={savedIds.length}
+          savedCount={totalCount}
           theme={theme}
-          onToggleTheme={() => {
-            toggleTheme();
-            notify(theme === 'porcelain' ? 'Obsidian & Gold theme activated' : 'Porcelain & Gold theme activated');
-          }}
-          onOpenSearch={() => setSearchOpen(true)}
-          onOpenSaved={() => setDrawerOpen(true)}
+          onToggleTheme={handleToggleTheme}
+          onOpenSearch={handleOpenSearch}
+          onOpenSaved={handleOpenSaved}
         />
 
         <main className="flex-1">
@@ -128,10 +223,10 @@ export function Layout() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={pathname}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Outlet context={contextValue} />
               </motion.div>
@@ -148,17 +243,23 @@ export function Layout() {
         <SavedDrawer
           open={drawerOpen}
           savedIds={savedIds}
-          onClose={() => setDrawerOpen(false)}
-          onRemove={handleToggleSave}
-          onClearAll={() => {
-            clearSaved();
-            notify('Tasting list cleared');
-          }}
+          savedTonicIds={savedTonicIds}
+          savedSignatureIds={savedSignatureIds}
+          savedBuilds={savedBuilds}
+          onClose={handleCloseSaved}
+          onRemoveDrink={handleToggleSave}
+          onRemoveTonic={handleToggleSaveTonic}
+          onRemoveSignature={handleToggleSaveSignature}
+          onRemoveBuild={handleRemoveBuild}
+          onLoadBuild={handleLoadBuild}
+          onClearAll={handleClearAll}
         />
 
-        <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+        <CommandPalette open={searchOpen} onClose={handleCloseSearch} />
 
-        <Toast message={toastMsg} />
+        <SaveFlightOverlay />
+
+        <Toast />
       </div>
     </MotionConfig>
   );

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Copy, Download, Shuffle } from 'lucide-react';
+import { memo, useMemo, useState } from 'react';
+import { Bookmark, Copy, Download, Shuffle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   LAB_BASES,
@@ -10,14 +10,18 @@ import {
   PAIRING_MATRIX,
   SIGNATURE_COMBOS,
 } from '../data/coffeeData';
+import type { SavedCustomBuild } from '../hooks/useSavedDrinks';
 import type { LabState, MatrixTab } from '../types/coffee';
 import { downloadRecipeCard } from '../utils/exportRecipeCard';
 import { evaluateLabCombo } from '../utils/pairingEngine';
+import { AnimatedNumber } from './AnimatedNumber';
 import { CupIllustration } from './CupIllustration';
+import { ScrollTextReveal } from './ScrollTextReveal';
 
 interface PairingLabSectionProps {
   lab: LabState;
   onChangeLab: (next: LabState) => void;
+  onSaveBuild?: (build: Omit<SavedCustomBuild, 'id' | 'savedAt'>) => void;
   onNotify: (msg: string) => void;
   hideHeader?: boolean;
 }
@@ -29,8 +33,17 @@ const MATRIX_TABS: { id: MatrixTab; label: string }[] = [
   { id: 'spices', label: 'Spices & Aromatics' },
 ];
 
-export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = false }: PairingLabSectionProps) {
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+export const PairingLabSection = memo(function PairingLabSection({
+  lab,
+  onChangeLab,
+  onSaveBuild,
+  onNotify,
+  hideHeader = false,
+}: PairingLabSectionProps) {
   const [matrixTab, setMatrixTab] = useState<MatrixTab>('pastries');
+  const [shuffleCount, setShuffleCount] = useState(0);
   const result = useMemo(() => evaluateLabCombo(lab), [lab]);
 
   const handleCopy = async () => {
@@ -52,6 +65,7 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
 
   const handleSurprise = () => {
     const pick = SIGNATURE_COMBOS[Math.floor(Math.random() * SIGNATURE_COMBOS.length)];
+    setShuffleCount((n) => n + 1);
     onChangeLab({ ...pick.labPreset });
     onNotify(`Inspired by ${pick.region}: ${pick.name}`);
   };
@@ -83,11 +97,32 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
   };
 
   const chipClass = (active: boolean) =>
-    `rounded-[8px] border px-3.5 py-2 text-[0.8rem] transition-all duration-200 ${
+    `rounded-[8px] border px-3.5 py-2 text-[0.8rem] transition-[transform,border-color,background-color,color,box-shadow] duration-200 active:scale-[0.97] ${
       active
         ? 'border-gold bg-ink text-alabaster shadow-[0_4px_14px_rgba(30,27,24,0.16)]'
-        : 'gold-border bg-pearl text-ink-secondary hover:border-gold hover:text-ink'
+        : 'gold-border bg-pearl text-ink-secondary hover:-translate-y-0.5 hover:border-gold hover:text-ink'
     }`;
+
+  const chemistryStats = [
+    {
+      label: 'Caffeine',
+      value: result.caffeine,
+      suffix: ' mg',
+      ratio: Math.min(1, result.caffeine / 260),
+    },
+    {
+      label: 'Sweetness',
+      value: result.sweetness,
+      suffix: '%',
+      ratio: Math.min(1, result.sweetness / 100),
+    },
+    {
+      label: 'Intensity',
+      value: result.strength,
+      suffix: '%',
+      ratio: Math.min(1, result.strength / 100),
+    },
+  ];
 
   return (
     <section
@@ -98,7 +133,13 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
     >
       <div className="mx-auto w-[min(100%-32px,1240px)] sm:w-[min(100%-48px,1240px)]">
         {!hideHeader && (
-          <div className="mb-12 flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.5, ease: EASE_OUT }}
+            className="mb-12 flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end"
+          >
             <div className="max-w-[620px]">
               <span className="mb-2.5 block font-serif text-[1rem] tracking-[0.14em] text-gold-deep">
                 03 — The Art of Harmony
@@ -111,23 +152,35 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
               Compose your own signature pour across coffee bases, bean species, milks, spices, and
               ice—or load iconic global combinations in one click.
             </p>
-          </div>
+          </motion.div>
         )}
 
         {/* Editorial Banner */}
-        <div className="soft-card-shadow mb-9 grid overflow-hidden rounded-[22px] border gold-border bg-white lg:grid-cols-[1.15fr_0.85fr]">
-          <img
-            src="/assets/pairings-flatlay.jpg"
-            alt="Iced layered espresso latte with golden crema next to a flaky butter croissant, dark chocolate squares, cardamom pods, and cinnamon on pale alabaster stone"
-            className="h-full min-h-[260px] w-full object-cover"
-          />
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.55, ease: EASE_OUT }}
+          className="group soft-card-shadow perf-card mb-9 grid overflow-hidden rounded-[22px] border gold-border bg-white lg:grid-cols-[1.15fr_0.85fr]"
+        >
+          <div className="overflow-hidden bg-champagne">
+            <img
+              src="/assets/pairings-flatlay.jpg"
+              alt="Iced layered espresso latte with golden crema next to a flaky butter croissant, dark chocolate squares, cardamom pods, and cinnamon on pale alabaster stone"
+              decoding="async"
+              fetchPriority="high"
+              className="h-full min-h-[260px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
           <div className="banner-tint flex flex-col justify-center gap-3 p-8 sm:p-10">
             <span className="eyebrow-rule inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold-deep">
               Balance · Contrast · Echo
             </span>
-            <h3 className="font-serif text-[2rem] leading-[1.14] text-ink">
-              Why Great Coffee Combinations Work
-            </h3>
+            <ScrollTextReveal
+              as="h3"
+              text="Why Great Coffee Combinations Work"
+              className="font-serif text-[2rem] leading-[1.14] text-ink"
+            />
             <p className="text-[0.92rem] leading-[1.68] text-ink-secondary">
               The finest cups follow three quiet principles: <strong>echo</strong> shared notes
               (cacao beans with dark chocolate), <strong>contrast</strong> textures (steaming
@@ -135,12 +188,16 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
               pinch of salt easing bold Robusta bitterness).
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Interactive Lab */}
-        <div
+        <motion.div
           id="labSection"
-          className="mb-14 grid gap-7 rounded-[22px] border gold-border-strong bg-white p-5 shadow-[0_10px_32px_rgba(30,27,24,0.055)] sm:p-8 lg:grid-cols-[1.18fr_0.82fr]"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.55, ease: EASE_OUT }}
+          className="scroll-mt-36 mb-14 grid gap-7 rounded-[22px] border gold-border-strong bg-white p-5 shadow-[0_10px_32px_rgba(30,27,24,0.055)] sm:p-8 lg:grid-cols-[1.18fr_0.82fr]"
         >
           <div className="flex flex-col gap-5">
             <div>
@@ -276,55 +333,83 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
             className="cup-stage flex flex-col gap-4 rounded-[16px] border gold-border p-6"
           >
             <div className="flex items-center justify-between gap-2">
-              <span
-                className={`rounded-full border px-3 py-1 text-[0.71rem] font-semibold uppercase tracking-[0.08em] ${
+              <motion.span
+                key={`${result.score}-${result.warn}`}
+                initial={{ scale: 0.94, opacity: 0.7 }}
+                animate={
+                  result.warn
+                    ? { scale: 1, opacity: 1, x: [0, -3, 3, -2, 0] }
+                    : { scale: 1, opacity: 1, x: 0 }
+                }
+                transition={{ duration: 0.34, ease: EASE_OUT }}
+                className={`rounded-full border px-3 py-1 text-[0.71rem] font-semibold uppercase tracking-[0.08em] transition-colors duration-200 ${
                   result.warn
                     ? 'border-[#B46A46] bg-[#FFF6F1] text-[#8A4525]'
                     : 'border-gold bg-white text-gold-deep'
                 }`}
               >
-                {result.score}% Harmony
-              </span>
+                <AnimatedNumber value={result.score} suffix="% Harmony" className="tabular-nums" />
+              </motion.span>
               <span className="rounded-full border gold-border-strong bg-gold-pale px-2.5 py-0.5 text-[0.72rem] font-medium tabular-nums text-gold-deep">
-                {result.totalMl} ml
+                <AnimatedNumber value={result.totalMl} suffix=" ml" />
               </span>
             </div>
 
             <div className="grid h-[196px] place-items-center">
-              <CupIllustration
-                layers={result.layers}
-                cupShape={result.cupShape}
-                garnish={result.garnish}
-                size="large"
-                label={`${result.name} live preview`}
-              />
+              <motion.div
+                key={result.cupShape}
+                initial={{ opacity: 0.65, scale: 0.93, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              >
+                <CupIllustration
+                  layers={result.layers}
+                  cupShape={result.cupShape}
+                  garnish={result.garnish}
+                  size="large"
+                  animateLayers
+                  label={`${result.name} live preview`}
+                />
+              </motion.div>
             </div>
 
-            <div className="text-center">
+            <motion.div
+              key={result.name}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, ease: EASE_OUT }}
+              className="text-center"
+            >
               <h3 className="font-serif text-[1.75rem] font-medium leading-[1.12] text-ink">
                 {result.name}
               </h3>
               <p className="mt-1.5 text-[0.84rem] leading-[1.55] text-ink-secondary">
                 {result.verdict}
               </p>
-            </div>
+            </motion.div>
 
             <div className="grid grid-cols-3 gap-2">
-              {[
-                { label: 'Caffeine', value: `${result.caffeine} mg` },
-                { label: 'Sweetness', value: `${result.sweetness}%` },
-                { label: 'Intensity', value: `${result.strength}%` },
-              ].map((stat) => (
+              {chemistryStats.map((stat) => (
                 <div
                   key={stat.label}
                   className="rounded-[8px] border gold-border bg-white/80 px-2 py-2.5 text-center"
                 >
-                  <span className="block font-serif text-[1.25rem] font-semibold leading-tight tabular-nums text-ink">
-                    {stat.value}
-                  </span>
+                  <AnimatedNumber
+                    value={stat.value}
+                    suffix={stat.suffix}
+                    className="block font-serif text-[1.25rem] font-semibold leading-tight tabular-nums text-ink"
+                  />
                   <span className="text-[0.64rem] uppercase tracking-[0.14em] text-gold-deep">
                     {stat.label}
                   </span>
+                  <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-champagne">
+                    <motion.div
+                      initial={false}
+                      animate={{ scaleX: stat.ratio }}
+                      transition={{ duration: 0.45, ease: EASE_OUT }}
+                      className="gold-bar h-full w-full origin-left rounded-full will-change-transform"
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -352,48 +437,86 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
               <button
                 type="button"
                 onClick={handleCopy}
-                className="gold-gradient gold-shadow inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-white transition-transform hover:-translate-y-0.5"
+                className="gold-gradient gold-shadow inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-white transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
               >
                 <Copy className="h-3.5 w-3.5" /> Copy Recipe
               </button>
               <button
                 type="button"
                 onClick={handleSurprise}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink transition-colors hover:border-gold hover:text-gold-deep"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-gold-deep active:scale-[0.97]"
               >
-                <Shuffle className="h-3.5 w-3.5 text-gold-deep" /> Inspire Me
+                <motion.span
+                  key={shuffleCount}
+                  initial={shuffleCount > 0 ? { rotate: -180 } : false}
+                  animate={{ rotate: 0 }}
+                  transition={{ duration: 0.42, ease: EASE_OUT }}
+                  className="inline-flex"
+                >
+                  <Shuffle className="h-3.5 w-3.5 text-gold-deep" />
+                </motion.span>
+                Inspire Me
               </button>
               <button
                 type="button"
                 onClick={handleDownloadCard}
-                className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full border gold-border bg-white px-4 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-gold-deep transition-colors hover:border-gold hover:bg-gold-pale hover:text-ink"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border bg-white px-4 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.07em] text-gold-deep transition-[transform,border-color,background-color,color] duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-gold-pale hover:text-ink active:scale-[0.97]"
               >
-                <Download className="h-3.5 w-3.5" /> Download Letterpress Card (PNG)
+                <Download className="h-3.5 w-3.5" /> Card PNG
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onSaveBuild?.({
+                    name: result.name,
+                    subtitle: result.verdict,
+                    score: result.score,
+                    totalMl: result.totalMl,
+                    caffeine: result.caffeine,
+                    lab: { ...lab },
+                  })
+                }
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-gold-pale px-4 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-gold-deep transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-ink active:scale-[0.97]"
+              >
+                <Bookmark className="h-3.5 w-3.5" /> Save Build
               </button>
             </div>
           </aside>
-        </div>
+        </motion.div>
 
         {/* 8 Iconic Signature Combinations */}
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-          <h3 className="font-serif text-[2rem] font-normal text-ink">
-            Iconic Global <em className="italic text-gold-deep">Combinations</em>
-          </h3>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.45, ease: EASE_OUT }}
+          className="mb-6 flex flex-wrap items-baseline justify-between gap-3"
+        >
+          <ScrollTextReveal
+            as="h3"
+            text="Iconic Global"
+            accent="Combinations"
+            className="font-serif text-[2rem] font-normal text-ink"
+          />
           <span className="text-[0.84rem] text-ink-muted">
             Select any signature to load its exact build into the Pairing Lab
           </span>
-        </div>
+        </motion.div>
 
         <div className="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SIGNATURE_COMBOS.map((combo) => (
-            <article
+          {SIGNATURE_COMBOS.map((combo, idx) => (
+            <motion.article
               key={combo.id}
-              className="flex flex-col gap-2.5 rounded-[14px] border gold-border bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-gold hover:shadow-[0_12px_28px_rgba(30,27,24,0.06)]"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.42, delay: (idx % 4) * 0.05, ease: EASE_OUT }}
+              className="perf-card group flex flex-col gap-2.5 rounded-[14px] border gold-border bg-white p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-gold hover:shadow-[0_12px_28px_rgba(30,27,24,0.06)]"
             >
               <span className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">
                 {combo.region}
               </span>
-              <h4 className="font-serif text-[1.4rem] font-medium leading-tight text-ink">
+              <h4 className="font-serif text-[1.4rem] font-medium leading-tight text-ink transition-colors group-hover:text-gold-deep">
                 {combo.name}
               </h4>
               <div className="border-l-2 border-gold bg-pearl px-2.5 py-2 text-[0.77rem] leading-[1.45] text-ink-secondary">
@@ -408,21 +531,30 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
                     document.getElementById('labSection')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     onNotify(`Loaded "${combo.name}" into Pairing Lab`);
                   }}
-                  className="rounded-full border gold-border bg-pearl px-3.5 py-1.5 text-[0.72rem] font-medium text-gold-deep transition-colors hover:border-gold hover:bg-gold-pale hover:text-ink"
+                  className="inline-flex items-center gap-1 rounded-full border gold-border bg-pearl px-3.5 py-1.5 text-[0.72rem] font-medium text-gold-deep transition-[transform,border-color,background-color,color] duration-200 hover:border-gold hover:bg-gold-pale hover:text-ink active:scale-[0.97]"
                 >
-                  Try in Lab →
+                  Try in Lab <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                 </button>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
         {/* Food & Spice Pairing Matrix */}
-        <div className="soft-card-shadow rounded-[22px] border gold-border bg-white p-6 sm:p-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.5, ease: EASE_OUT }}
+          className="soft-card-shadow rounded-[22px] border gold-border bg-white p-6 sm:p-8"
+        >
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-serif text-[2rem] font-normal text-ink">
-              Table &amp; Spice <em className="italic text-gold-deep">Pairing Matrix</em>
-            </h3>
+            <ScrollTextReveal
+              as="h3"
+              text="Table & Spice"
+              accent="Pairing Matrix"
+              className="font-serif text-[2rem] font-normal text-ink"
+            />
             <span className="text-[0.84rem] text-ink-muted">
               Best foods and aromatics beside each coffee style
             </span>
@@ -467,13 +599,16 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.2, ease: EASE_OUT }}
               className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
             >
-              {PAIRING_MATRIX[matrixTab].map((item) => (
-                <article
+              {PAIRING_MATRIX[matrixTab].map((item, idx) => (
+                <motion.article
                   key={item.food}
-                  className="rounded-[14px] border gold-border bg-pearl p-5"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.28, delay: idx * 0.035, ease: EASE_OUT }}
+                  className="perf-card rounded-[14px] border gold-border bg-pearl p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_10px_24px_rgba(30,27,24,0.05)]"
                 >
                   <div className="mb-2 flex items-baseline justify-between gap-2">
                     <h4 className="font-serif text-[1.35rem] font-medium text-ink">{item.food}</h4>
@@ -485,12 +620,12 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
                   <p className="border-t border-dashed gold-border pt-2 text-[0.76rem] text-ink-muted">
                     <strong className="text-ink-secondary">Tip:</strong> {item.tip}
                   </p>
-                </article>
+                </motion.article>
               ))}
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
-}
+});

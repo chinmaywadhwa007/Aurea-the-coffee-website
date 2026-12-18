@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useOutletContext, useParams } from 'react-router';
-import { ArrowLeft, ArrowRight, Bookmark, ChevronRight, Download } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, ChevronRight, Download, Share2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BrewTimer } from '../components/BrewTimer';
 import { CupIllustration } from '../components/CupIllustration';
 import { FlavorRadar } from '../components/FlavorRadar';
 import type { AppOutletContext } from '../components/Layout';
+import { LuxurySelect } from '../components/LuxurySelect';
 import { COFFEE_DRINKS } from '../data/coffeeData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { downloadRecipeCard } from '../utils/exportRecipeCard';
@@ -47,6 +48,16 @@ export function DrinkDetailPage() {
 
   const defaultCompare = COFFEE_DRINKS.find((d) => d.id !== id && d.category !== drink?.category) ?? COFFEE_DRINKS[0];
   const [compareId, setCompareId] = useState<string>(defaultCompare.id);
+  const compareOptions = useMemo(
+    () =>
+      COFFEE_DRINKS.filter((d) => d.id !== drink?.id).map((d) => ({
+        value: d.id,
+        label: d.name,
+        meta: `${d.category} · ${d.volume} ml`,
+        swatch: d.layers[0]?.color,
+      })),
+    [drink?.id]
+  );
   const [exporting, setExporting] = useState(false);
 
   if (!drink) {
@@ -82,6 +93,16 @@ export function DrinkDetailPage() {
     setLab(mapDrinkToLabState(drink));
     notify(`Loaded ${drink.name} into the Pairing Lab`);
     navigate('/pairings#labSection');
+  };
+
+  const handleShare = async () => {
+    const shareUrl = `${window.location.origin}/atlas/${drink.id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      notify(`Copied link to ${drink.name}`);
+    } catch {
+      notify('Copy link unavailable in this browser');
+    }
   };
 
   const handleDownloadCard = async () => {
@@ -240,6 +261,13 @@ export function DrinkDetailPage() {
               >
                 Pairing Lab <ArrowRight className="h-3.5 w-3.5" />
               </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center justify-center gap-2 rounded-full border gold-border bg-pearl px-4 py-3 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:bg-gold-pale hover:text-ink sm:px-5 sm:text-[0.76rem]"
+              >
+                <Share2 className="h-3.5 w-3.5" /> Share Link
+              </button>
               {drink.id === 'espresso-tonic' && (
                 <Link
                   to="/pairings#espresso-tonics"
@@ -268,18 +296,16 @@ export function DrinkDetailPage() {
               <label htmlFor="compareSelect" className="text-[0.8rem] text-ink-muted">
                 Overlay against:
               </label>
-              <select
+              <LuxurySelect
                 id="compareSelect"
+                ariaLabel="Overlay against another drink"
+                variant="pill"
                 value={compareDrink.id}
-                onChange={(e) => setCompareId(e.target.value)}
-                className="gold-select cursor-pointer rounded-full border gold-border-strong bg-pearl py-2 pl-4 pr-9 text-[0.84rem] font-medium text-ink"
-              >
-                {COFFEE_DRINKS.filter((d) => d.id !== drink.id).map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.name} ({d.category})
-                  </option>
-                ))}
-              </select>
+                options={compareOptions}
+                onChange={setCompareId}
+                className="min-w-[230px]"
+                triggerClassName="py-2 text-[0.84rem]"
+              />
             </div>
 
             <div className="grid gap-3">

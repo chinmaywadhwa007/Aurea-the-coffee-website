@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { memo, useEffect, useId, useRef, useState } from 'react';
 import type { CupLayer, CupShape, GarnishType } from '../types/coffee';
 
 interface CupIllustrationProps {
@@ -9,9 +9,13 @@ interface CupIllustrationProps {
   label?: string;
   showSteam?: boolean;
   showFizz?: boolean;
+  /** 'hover' pauses infinite SVG animations until card/cup hover (default for card size); 'always' pauses only when off-screen */
+  ambientMotion?: 'always' | 'hover' | 'none';
+  /** Smoothly transitions liquid layer heights and colors when ingredients change */
+  animateLayers?: boolean;
 }
 
-export function CupIllustration({
+export const CupIllustration = memo(function CupIllustration({
   layers,
   cupShape = 'porcelain',
   garnish = null,
@@ -19,10 +23,30 @@ export function CupIllustration({
   label = 'Layered coffee cup illustration',
   showSteam,
   showFizz,
+  ambientMotion,
+  animateLayers = false,
 }: CupIllustrationProps) {
   const rawId = useId();
   const clipId = `cup-clip-${rawId.replace(/:/g, '')}`;
   const isLarge = size === 'large';
+  const motionMode = ambientMotion ?? (isLarge ? 'always' : 'hover');
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    if (motionMode !== 'always') return;
+    const node = svgRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin: '80px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [motionMode]);
+
   const width = isLarge ? 196 : 148;
   const height = isLarge ? 182 : 138;
 
@@ -76,7 +100,8 @@ export function CupIllustration({
     yCursor -= hPx;
     return (
       <rect
-        key={`${layer.color}-${index}`}
+        key={animateLayers ? `layer-slot-${index}` : `${layer.color}-${index}`}
+        className={animateLayers ? 'cup-layer-animated' : undefined}
         x={28}
         y={Number(yCursor.toFixed(1))}
         width={94}
@@ -87,9 +112,23 @@ export function CupIllustration({
   });
 
   const steamBaseY = cupShape === 'carafe' ? 20 : cupShape === 'tallGlass' ? 16 : 36;
+  const svgMotionClass =
+    motionMode === 'hover'
+      ? 'cup-ambient-hover'
+      : motionMode === 'none' || !inView
+        ? 'cup-paused'
+        : undefined;
 
   return (
-    <svg width={width} height={height} viewBox="0 0 150 132" role="img" aria-label={label}>
+    <svg
+      ref={svgRef}
+      width={width}
+      height={height}
+      viewBox="0 0 150 132"
+      role="img"
+      aria-label={label}
+      className={svgMotionClass}
+    >
       <defs>
         <clipPath id={clipId}>
           <path d={innerPath} />
@@ -240,4 +279,4 @@ export function CupIllustration({
       <path d={rimPath} fill="none" stroke="#B8934A" strokeWidth={2} strokeLinecap="round" />
     </svg>
   );
-}
+});
