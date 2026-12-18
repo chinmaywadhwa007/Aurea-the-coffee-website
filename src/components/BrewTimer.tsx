@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { motion } from 'motion/react';
+import { CafeAmbiencePill } from './CafeAmbiencePill';
 
 interface TimerStage {
   label: string;
@@ -202,7 +203,7 @@ export function BrewTimer({ defaultMethodId = 'v60', compact = false }: BrewTime
           </h3>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-full border gold-border bg-pearl p-1" aria-label="Serving cups">
             {([1, 2, 4] as const).map((n) => (
               <button
@@ -227,10 +228,16 @@ export function BrewTimer({ defaultMethodId = 'v60', compact = false }: BrewTime
             ))}
           </div>
 
+          <CafeAmbiencePill
+            variant="timer"
+            suggestedPreset={methodId === 'espresso' ? 'steam' : 'pour'}
+          />
+
           <button
             type="button"
             onClick={() => setChimeOn((v) => !v)}
             aria-label={chimeOn ? 'Mute stage chime' : 'Enable stage chime'}
+            title={chimeOn ? 'Stage chime enabled' : 'Stage chime muted'}
             className="grid h-9 w-9 place-items-center rounded-full border gold-border bg-pearl text-gold-deep hover:border-gold"
           >
             {chimeOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4 opacity-60" />}

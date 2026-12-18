@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import type { ThemeMode } from '../hooks/useTheme';
 import { subscribeListReceive } from '../utils/saveFlightBus';
 import { BrandLogo } from './BrandLogo';
+import { CafeAmbiencePill } from './CafeAmbiencePill';
 
 interface HeaderProps {
   savedCount: number;
@@ -198,6 +199,9 @@ export const Header = memo(function Header({
                 {shortcutLabel}
               </kbd>
             </button>
+
+            {/* Ambient Café Soundscape Pill */}
+            <CafeAmbiencePill variant="header" />
 
             {/* Animated Porcelain / Obsidian Theme Switch */}
             <button

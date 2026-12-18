@@ -345,6 +345,70 @@
   animation-play-state: paused;
 }
 
+/* Minimal animated equalizer bars for Ambient Café Soundscape pill */
+@keyframes eq-dance {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eq-dance 0.95s ease-in-out infinite;
+  will-change: transform;
+}
+
+.eq-bar-2 {
+  animation-duration: 0.72s;
+  animation-delay: 0.18s;
+}
+
+.eq-bar-3 {
+  animation-duration: 1.08s;
+  animation-delay: 0.34s;
+}
+
+/* Sleek brushed-gold hairline range slider for audio mixer */
+.gold-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--surface-champagne);
+  outline: none;
+  cursor: pointer;
+}
+
+.gold-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--accent-gold);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 2px 6px rgba(156, 120, 52, 0.38);
+  transition: transform 0.15s ease;
+}
+
+.gold-range::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+.gold-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--accent-gold);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 2px 6px rgba(156, 120, 52, 0.38);
+  transition: transform 0.15s ease;
+}
+
 /* Delicate SVG steam wisps & tonic fizz */
 @keyframes steam-drift {
   0% {
@@ -443,7 +507,8 @@
   .animate-marquee,
   .steam-wisp,
   .tonic-bubble,
-  .footer-compass-ring {
+  .footer-compass-ring,
+  .eq-bar {
     animation: none;
   }
 
