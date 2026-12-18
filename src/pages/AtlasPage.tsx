@@ -87,7 +87,7 @@ export function AtlasPage() {
           {/* Filter & Search Bar */}
           <div className="soft-card-shadow mb-9 flex flex-col gap-4 rounded-[22px] border gold-border bg-white p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter coffees by category">
+              <div className="mobile-pill-rail w-full gap-2 sm:w-auto" role="tablist" aria-label="Filter coffees by category">
                 {allCategories.map((cat) => {
                   const count =
                     cat === 'All'
@@ -101,7 +101,7 @@ export function AtlasPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => updateParams({ category: cat })}
-                      className={`relative rounded-full px-4 py-2 text-[0.78rem] font-medium tracking-[0.03em] transition-colors duration-200 ${
+                      className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[0.76rem] font-medium tracking-[0.03em] transition-colors duration-200 sm:text-[0.78rem] ${
                         active
                           ? 'text-white'
                           : 'border gold-border bg-pearl text-ink-secondary hover:border-gold hover:text-gold-deep'

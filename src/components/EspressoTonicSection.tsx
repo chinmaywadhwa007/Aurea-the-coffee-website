@@ -161,7 +161,7 @@ export function EspressoTonicSection({ onNotify }: EspressoTonicSectionProps) {
 
       {/* Family Filter Pills */}
       <div
-        className="mb-8 flex flex-wrap gap-2"
+        className="mobile-pill-rail mb-7 gap-2 sm:mb-8"
         role="tablist"
         aria-label="Filter espresso tonic combinations"
       >
@@ -178,7 +178,7 @@ export function EspressoTonicSection({ onNotify }: EspressoTonicSectionProps) {
               role="tab"
               aria-selected={active}
               onClick={() => setFamily(fam)}
-              className={`relative rounded-full px-4 py-2 text-[0.76rem] font-medium transition-colors duration-200 ${
+              className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[0.75rem] font-medium transition-colors duration-200 sm:text-[0.76rem] ${
                 active
                   ? 'text-white'
                   : 'border gold-border bg-white text-ink-secondary hover:border-gold hover:text-gold-deep'

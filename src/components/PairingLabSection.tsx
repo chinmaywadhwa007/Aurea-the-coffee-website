@@ -429,7 +429,7 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
           </div>
 
           <div
-            className="mb-6 flex flex-wrap gap-2 border-b gold-border pb-4"
+            className="mobile-pill-rail mb-6 gap-2 border-b gold-border pb-4"
             role="tablist"
             aria-label="Pairing categories"
           >
@@ -442,7 +442,7 @@ export function PairingLabSection({ lab, onChangeLab, onNotify, hideHeader = fal
                   role="tab"
                   aria-selected={active}
                   onClick={() => setMatrixTab(tab.id)}
-                  className={`relative rounded-full px-4 py-2 text-[0.78rem] font-medium transition-colors duration-200 ${
+                  className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[0.76rem] font-medium transition-colors duration-200 sm:text-[0.78rem] ${
                     active
                       ? 'text-white'
                       : 'border gold-border bg-pearl text-ink-secondary hover:border-gold hover:text-gold-deep'

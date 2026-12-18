@@ -132,7 +132,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]"
+          className="fixed inset-0 z-[70] flex items-start justify-center px-3 pt-[6vh] sm:px-4 sm:pt-[12vh]"
           role="dialog"
           aria-modal="true"
           aria-label="Quick search command palette"
@@ -172,7 +172,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               </button>
             </div>
 
-            <div className="max-h-[380px] overflow-y-auto p-2">
+            <div className="max-h-[58dvh] overflow-y-auto p-2 sm:max-h-[380px]">
               {results.length === 0 ? (
                 <div className="py-12 text-center text-[0.88rem] text-ink-muted">
                   No matches for “{query}”. Try “cortado”, “robusta”, “ethiopia”, or “timer”.

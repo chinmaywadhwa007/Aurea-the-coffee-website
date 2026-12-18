@@ -36,15 +36,15 @@ export function Header({
   return (
     <>
       <header
-        className={`sticky top-0 z-50 h-[76px] border-b gold-border transition-shadow duration-200 ${
+        className={`sticky top-0 z-50 h-[66px] border-b gold-border transition-shadow duration-200 sm:h-[76px] ${
           scrolled
             ? 'header-frosted-scrolled shadow-[0_4px_20px_rgba(30,27,24,0.06)]'
             : 'header-frosted'
         }`}
       >
-        <div className="mx-auto flex h-full w-[min(100%-24px,1240px)] items-center justify-between gap-4 sm:w-[min(100%-48px,1240px)]">
-          <Link to="/" aria-label="AURÉA Home">
-            <BrandLogo size="md" hideSubtitleOnMobile />
+        <div className="mx-auto flex h-full w-[min(100%-24px,1240px)] items-center justify-between gap-2 sm:w-[min(100%-48px,1240px)] sm:gap-4">
+          <Link to="/" aria-label="AURÉA Home" className="shrink-0">
+            <BrandLogo size="sm" hideSubtitleOnMobile />
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden lg:block">
@@ -78,7 +78,7 @@ export function Header({
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Quick Command Search */}
             <button
               type="button"
@@ -134,33 +134,64 @@ export function Header({
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.nav
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            aria-label="Mobile navigation"
-            className="header-frosted-scrolled fixed inset-x-0 top-[76px] z-40 border-b gold-border-strong px-6 py-5 shadow-[0_14px_32px_rgba(30,27,24,0.12)] lg:hidden"
-          >
-            <ul className="flex flex-col">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    end={item.end}
-                    onClick={() => setMenuOpen(false)}
-                    className={({ isActive }) =>
-                      `block border-b gold-border py-3 font-serif text-[1.4rem] transition-colors ${
-                        isActive ? 'text-gold-deep' : 'text-ink hover:text-gold-deep'
-                      }`
-                    }
-                  >
-                    {item.mobile}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </motion.nav>
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMenuOpen(false)}
+              className="modal-backdrop-surface fixed inset-0 top-[66px] z-40 lg:hidden"
+            />
+            <motion.nav
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.22 }}
+              aria-label="Mobile navigation"
+              className="header-frosted-scrolled fixed inset-x-0 top-[66px] z-50 border-b gold-border-strong px-6 py-5 shadow-[0_14px_32px_rgba(0,0,0,0.18)] lg:hidden"
+            >
+              <ul className="flex flex-col">
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      onClick={() => setMenuOpen(false)}
+                      className={({ isActive }) =>
+                        `block border-b gold-border py-3.5 font-serif text-[1.4rem] transition-colors ${
+                          isActive ? 'text-gold-deep' : 'text-ink hover:text-gold-deep'
+                        }`
+                      }
+                    >
+                      {item.mobile}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenSearch();
+                  }}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border gold-border-strong bg-pearl py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.08em] text-ink"
+                >
+                  <Search className="h-3.5 w-3.5 text-gold-deep" /> Quick Search
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenSaved();
+                  }}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border gold-border-strong bg-gold-pale py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.08em] text-gold-deep"
+                >
+                  <Bookmark className="h-3.5 w-3.5" /> Saved ({savedCount})
+                </button>
+              </div>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </>

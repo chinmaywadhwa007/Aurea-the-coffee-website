@@ -215,11 +215,11 @@ export function DrinkDetailPage() {
               </ul>
             </div>
 
-            <div className="flex flex-wrap gap-2.5 pt-2">
+            <div className="grid grid-cols-2 gap-2.5 pt-2 sm:flex sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => onToggleSave(drink.id)}
-                className="gold-gradient gold-shadow inline-flex items-center gap-2 rounded-full px-5 py-3 text-[0.76rem] font-medium uppercase tracking-[0.07em] text-white"
+                className="gold-gradient gold-shadow col-span-2 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[0.76rem] font-medium uppercase tracking-[0.07em] text-white sm:col-span-1"
               >
                 <Bookmark className="h-3.5 w-3.5" fill={saved ? 'currentColor' : 'none'} />
                 {saved ? 'Saved in List' : 'Save Drink'}
@@ -228,22 +228,22 @@ export function DrinkDetailPage() {
                 type="button"
                 disabled={exporting}
                 onClick={handleDownloadCard}
-                className="inline-flex items-center gap-2 rounded-full border gold-border-strong bg-white px-5 py-3 text-[0.76rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-full border gold-border-strong bg-white px-4 py-3 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep disabled:opacity-60 sm:px-5 sm:text-[0.76rem]"
               >
                 <Download className="h-3.5 w-3.5 text-gold-deep" />
-                {exporting ? 'Rendering...' : 'Download Card'}
+                {exporting ? 'Rendering...' : 'Card PNG'}
               </button>
               <button
                 type="button"
                 onClick={handleOpenInLab}
-                className="inline-flex items-center gap-2 rounded-full border gold-border-strong bg-white px-5 py-3 text-[0.76rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep"
+                className="inline-flex items-center justify-center gap-2 rounded-full border gold-border-strong bg-white px-4 py-3 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep sm:px-5 sm:text-[0.76rem]"
               >
                 Pairing Lab <ArrowRight className="h-3.5 w-3.5" />
               </button>
               {drink.id === 'espresso-tonic' && (
                 <Link
                   to="/pairings#espresso-tonics"
-                  className="inline-flex items-center gap-2 rounded-full border gold-border bg-gold-pale px-5 py-3 text-[0.76rem] font-semibold uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:text-ink"
+                  className="col-span-2 inline-flex items-center justify-center gap-2 rounded-full border gold-border bg-gold-pale px-5 py-3 text-[0.76rem] font-semibold uppercase tracking-[0.07em] text-gold-deep hover:border-gold hover:text-ink sm:col-span-1"
                 >
                   All 18 Tonic Combos <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

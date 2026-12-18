@@ -8,6 +8,7 @@ import type { LabState } from '../types/coffee';
 import { CommandPalette } from './CommandPalette';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { MobileBottomNav } from './MobileBottomNav';
 import { SavedDrawer } from './SavedDrawer';
 import { Toast } from './Toast';
 
@@ -139,6 +140,10 @@ export function Layout() {
         </main>
 
         <Footer />
+
+        <div className="h-[calc(64px+env(safe-area-inset-bottom))] lg:hidden" aria-hidden="true" />
+
+        <MobileBottomNav />
 
         <SavedDrawer
           open={drawerOpen}

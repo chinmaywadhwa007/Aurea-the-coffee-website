@@ -45,14 +45,18 @@ export function CoffeeBeltMap() {
       </div>
 
       <div className="grid items-center gap-7 lg:grid-cols-[1.35fr_0.65fr]">
-        {/* Minimalist Hairline Gold World Map */}
-        <div className="overflow-hidden rounded-[16px] border gold-border bg-pearl p-3">
-          <svg
-            viewBox="0 0 880 390"
-            className="h-auto w-full"
-            role="img"
-            aria-label="Interactive coffee belt world map with 8 origin pins"
-          >
+        {/* Minimalist Hairline Gold World Map (swipeable on small phones so pins stay crisp!) */}
+        <div>
+          <p className="mb-2 text-[0.72rem] text-gold-deep sm:hidden">
+            Swipe map sideways to inspect all 8 origin pins →
+          </p>
+          <div className="no-scrollbar overflow-x-auto rounded-[16px] border gold-border bg-pearl p-2.5 sm:p-3">
+            <svg
+              viewBox="0 0 880 390"
+              className="h-auto w-full min-w-[540px]"
+              role="img"
+              aria-label="Interactive coffee belt world map with 8 origin pins"
+            >
             {/* Coffee Belt equatorial tint band */}
             <rect x="0" y="140" width="880" height="145" fill="rgba(184,147,74,0.09)" />
             <line x1="0" y1="140" x2="880" y2="140" stroke="rgba(184,147,74,0.45)" strokeDasharray="5 6" strokeWidth="1" />
@@ -127,6 +131,7 @@ export function CoffeeBeltMap() {
               );
             })}
           </svg>
+          </div>
         </div>
 
         {/* Selected Origin Dossier Card */}

@@ -239,7 +239,7 @@ export function BrewTimer({ defaultMethodId = 'v60', compact = false }: BrewTime
       </div>
 
       {/* Method Tabs */}
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mobile-pill-rail mb-6 gap-2">
         {BREW_PRESETS.map((p) => {
           const active = methodId === p.id;
           return (
@@ -247,7 +247,7 @@ export function BrewTimer({ defaultMethodId = 'v60', compact = false }: BrewTime
               key={p.id}
               type="button"
               onClick={() => switchMethod(p.id)}
-              className={`relative rounded-full px-3.5 py-1.5 text-[0.74rem] font-medium transition-colors duration-200 ${
+              className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.74rem] font-medium transition-colors duration-200 ${
                 active
                   ? 'text-white'
                   : 'border gold-border bg-pearl text-ink-secondary hover:border-gold hover:text-gold-deep'
@@ -268,8 +268,8 @@ export function BrewTimer({ defaultMethodId = 'v60', compact = false }: BrewTime
 
       <div className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
         {/* Circular Watch-Bezel Dial */}
-        <div className="relative mx-auto flex h-[220px] w-[220px] items-center justify-center">
-          <svg width={220} height={220} viewBox="0 0 220 220" className="-rotate-90">
+      <div className="relative mx-auto flex h-[204px] w-[204px] items-center justify-center sm:h-[220px] sm:w-[220px]">
+          <svg width={220} height={220} viewBox="0 0 220 220" className="h-full w-full -rotate-90">
             {/* Bezel ticks */}
             {Array.from({ length: 60 }, (_, i) => {
               const angle = (i * 6 * Math.PI) / 180;
@@ -367,22 +367,22 @@ export function BrewTimer({ defaultMethodId = 'v60', compact = false }: BrewTime
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
             <button
               type="button"
               onClick={() => {
                 if (done) reset();
                 setRunning((prev) => !prev);
               }}
-              className="gold-gradient gold-shadow inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-[0.78rem] font-medium uppercase tracking-[0.07em] text-white"
+              className="gold-gradient gold-shadow inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.76rem] font-medium uppercase tracking-[0.07em] text-white sm:px-6 sm:text-[0.78rem]"
             >
               {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              {running ? 'Pause' : done ? 'Brew Again' : elapsed > 0 ? 'Resume' : 'Start Timer'}
+              {running ? 'Pause' : done ? 'Again' : elapsed > 0 ? 'Resume' : 'Start'}
             </button>
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1.5 rounded-full border gold-border-strong bg-white px-5 py-2.5 text-[0.76rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border gold-border-strong bg-white px-5 py-2.5 text-[0.76rem] font-medium uppercase tracking-[0.07em] text-ink hover:border-gold hover:text-gold-deep"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Reset
             </button>

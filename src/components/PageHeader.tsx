@@ -12,7 +12,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ sectionNum, title, accent, description, breadcrumb }: PageHeaderProps) {
   return (
-    <div className="page-header-tint border-b gold-border pb-10 pt-10 sm:pb-12 sm:pt-12">
+    <div className="page-header-tint border-b gold-border pb-8 pt-7 sm:pb-12 sm:pt-12">
       <div className="mx-auto w-[min(100%-32px,1240px)] sm:w-[min(100%-48px,1240px)]">
         <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-[0.76rem] text-ink-muted">
           <Link to="/" className="transition-colors hover:text-gold-deep">

@@ -41,6 +41,7 @@ export function FlavorRadar({ axes, primary, secondary = null, size = 264 }: Fla
         width={size}
         height={size}
         viewBox={`0 0 ${size} ${size}`}
+        className="h-auto w-full max-w-[264px]"
         role="img"
         aria-label={`Radar chart comparing ${primary.label}${secondary ? ` and ${secondary.label}` : ''}`}
       >

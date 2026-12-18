@@ -47,7 +47,7 @@ export function TonicDetailModal({
     <AnimatePresence>
       {combo && details && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5"
+          className="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="tonic-modal-title"
@@ -62,11 +62,11 @@ export function TonicDetailModal({
 
           <motion.div
             key={combo.id}
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            initial={{ opacity: 0, y: 24, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            exit={{ opacity: 0, y: 20, scale: 0.99 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="relative max-h-[calc(100vh-32px)] w-full max-w-[920px] overflow-y-auto rounded-[22px] border gold-border-strong bg-white shadow-[0_28px_72px_rgba(0,0,0,0.22)]"
+            className="relative max-h-[92dvh] w-full max-w-[920px] overflow-y-auto rounded-t-[24px] border border-b-0 gold-border-strong bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_28px_72px_rgba(0,0,0,0.28)] sm:max-h-[calc(100dvh-40px)] sm:rounded-[22px] sm:border-b sm:pb-0"
           >
             {/* Top Utility Bar */}
             <div className="sticky top-0 z-20 flex items-center justify-between border-b gold-border bg-white/98 px-5 py-3.5 sm:px-7">
